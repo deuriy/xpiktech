@@ -1,4 +1,8 @@
+import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
+
 document.addEventListener('DOMContentLoaded', function () {
+  initFancybox();
+  
   // Offcanvas toggle
   document.addEventListener('click', function (e) {
     const toggleBtn = e.target.closest('[data-offcanvas-toggle]');
@@ -216,3 +220,9 @@ document.addEventListener('DOMContentLoaded', function () {
       item.querySelector('.accordion-panel__text').scrollHeight + 'px';
   });
 });
+
+const initFancybox = () => {
+  Fancybox.bind('[data-fancybox]', {
+    dragToClose: false
+  });
+};

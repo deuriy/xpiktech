@@ -1,17 +1,9 @@
 import Swiper from 'swiper';
 import { EffectFade, Autoplay, Navigation, Pagination, Thumbs } from 'swiper/modules';
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 
 document.addEventListener('DOMContentLoaded', function () {
   initSliders();
-  initFancybox();
 });
-
-const initFancybox = () => {
-  Fancybox.bind('[data-fancybox]', {
-    dragToClose: false
-  });
-};
 
 const initSliders = () => {
   const heroThumbsSlider = new Swiper('.hero-thumbs-slider', {

@@ -1,17 +1,8 @@
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
-
 document.addEventListener('DOMContentLoaded', function () {
   initSteps();
   initTimeline();
-  initFancybox();
   initVideoBlock();
 });
-
-const initFancybox = () => {
-  Fancybox.bind('[data-fancybox]', {
-    dragToClose: false
-  });
-};
 
 const initVideoBlock = () => {
   const videoBlocks = document.querySelectorAll('.video-block');

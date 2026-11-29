@@ -1,12 +1,5 @@
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
 import Swiper from 'swiper';
 import { Pagination, Navigation } from 'swiper/modules';
-
-const initFancybox = () => {
-  Fancybox.bind('[data-fancybox]', {
-    dragToClose: false
-  });
-};
 
 const initSwipers = () => {
   new Swiper('.company-review-slider', {
@@ -336,7 +329,6 @@ const initSuccessfulMessageButtons = () => {
 };
 
 document.addEventListener('DOMContentLoaded', function () {
-  initFancybox();
   initSwipers();
   initTabs();
   initTimeline();

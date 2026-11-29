@@ -1,12 +1,5 @@
 import Swiper from 'swiper';
 import { Pagination } from 'swiper/modules';
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
-
-const initFancybox = () => {
-  Fancybox.bind('[data-fancybox]', {
-    dragToClose: false
-  });
-};
 
 const initSwipers = () => {
   new Swiper('.what-we-build-swiper', {
@@ -36,6 +29,5 @@ const initSwipers = () => {
 
 
 document.addEventListener('DOMContentLoaded', function () {
-  initFancybox();
   initSwipers();
 });

@@ -1,11 +1,3 @@
-import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
-
-const initFancybox = () => {
-  Fancybox.bind('[data-fancybox]', {
-    dragToClose: false
-  });
-};
-
 const initWhatWeBuild = () => {
   document.addEventListener('click', (event) => {
     const button = event.target.closest('.what-we-build-section__more-btn');
@@ -29,6 +21,5 @@ const initWhatWeBuild = () => {
 };
 
 document.addEventListener('DOMContentLoaded', function () {
-  initFancybox();
   initWhatWeBuild();
 });
