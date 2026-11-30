@@ -24,6 +24,22 @@ if (! empty($block['className'])) {
 
 $block_style = str_replace('_', '-', $block_style);
 $class_name .= ' hero-section--' . esc_attr($block_style);
+$xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
+  $attrs = array('class' => $class);
+  $meta = wp_get_attachment_metadata($image_id);
+
+  if (! empty($meta['width']) && ! empty($meta['height'])) {
+    $ratio = $meta['width'] / $meta['height'];
+    $attrs['sizes'] = sprintf(
+      '(max-width: 767px) %dpx, (max-width: 1023px) calc(40vw * %.3F), %dpx',
+      ceil($mobile_max_height * $ratio),
+      $ratio,
+      ceil(384 * $ratio)
+    );
+  }
+
+  return $attrs;
+};
 ?>
 
 <section <?php echo esc_attr($anchor); ?>class="<?php echo esc_attr($class_name); ?>">
@@ -60,8 +76,8 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
 
                         <?php if ($hero_slide['image']) : ?>
                           <div class="hero-block__img-wrapper">
-                            <?php echo wp_get_attachment_image($hero_slide['image'], 'full', false, array('class' => 'hero-block__img')); ?>
-                            <?php echo wp_get_attachment_image($hero_slide['hover_image'], 'full', false, array('class' => 'hero-block__hover-img')); ?>
+                            <?php echo wp_get_attachment_image($hero_slide['image'], 'full', false, $xpk_hero_attrs($hero_slide['image'], 'hero-block__img', 338)); ?>
+                            <?php echo wp_get_attachment_image($hero_slide['hover_image'], 'full', false, $xpk_hero_attrs($hero_slide['hover_image'], 'hero-block__hover-img', 338)); ?>
                           </div>
                         <?php endif; ?>
                       </div>
@@ -157,8 +173,8 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
 
             <?php if ($block_style !== 'services-page' && $block_style !== 'solutions-page'  && $block_style !== 'smart-ai-catalog' && $hero_block['image']) : ?>
               <div class="hero-block__img-wrapper">
-                <?php echo wp_get_attachment_image($hero_block['image'], 'full', false, array('class' => 'hero-block__img')); ?>
-                <?php echo wp_get_attachment_image($hero_block['hover_image'], 'full', false, array('class' => 'hero-block__hover-img')); ?>
+                <?php echo wp_get_attachment_image($hero_block['image'], 'full', false, $xpk_hero_attrs($hero_block['image'], 'hero-block__img', 'style-2' === $block_style ? 227 : 338)); ?>
+                <?php echo wp_get_attachment_image($hero_block['hover_image'], 'full', false, $xpk_hero_attrs($hero_block['hover_image'], 'hero-block__hover-img', 'style-2' === $block_style ? 227 : 338)); ?>
               </div>
             <?php endif; ?>
           </div>
@@ -264,7 +280,7 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
             <?php endif; ?>
 
             <?php if ($engineer_block['title']) : ?>
-              <h3 class="engineer-block__title">
+              <h3 class="engineer-block__title" aria-level="2">
                 <?php echo esc_html($engineer_block['title']); ?>
               </h3>
             <?php endif; ?>
@@ -299,7 +315,7 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
           <div class="text-block hero-section__text-block">
             <?php if ($text_block['title']) : ?>
               <div class="text-block__header">
-                <h3 class="grad-text text-block__title">
+                <h3 class="grad-text text-block__title" aria-level="2">
                   <?php echo esc_html($text_block['title']); ?>
                 </h3>
                 
@@ -399,7 +415,7 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
               <?php endif; ?>
 
               <?php if ($service_block['title']): ?>
-                <h3 class="service-block__title<?php echo $block_style !== 'ai-software-development' ? ' grad-text' : '' ?>">
+                <h3 aria-level="2" class="service-block__title<?php echo $block_style !== 'ai-software-development' ? ' grad-text' : '' ?>">
                   <?php echo wp_kses_post($service_block['title']) ?>
                 </h3>
               <?php endif; ?>
@@ -447,7 +463,7 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
                         </defs>
                       </svg>
                       <?php if ($service_block_slide['title']): ?>
-                        <h3 class="service-block__title">
+                        <h3 class="service-block__title" aria-level="2">
                           <?php echo esc_html($service_block_slide['title']) ?>
                         </h3>
                       <?php endif; ?>
@@ -458,7 +474,7 @@ $class_name .= ' hero-section--' . esc_attr($block_style);
                     </div>
                     <div class="service-block__back">
                       <?php if ($service_block_slide['title']): ?>
-                        <h3 class="service-block__title">
+                        <h3 class="service-block__title" aria-level="2">
                           <?php echo esc_html($service_block_slide['title']) ?>
                         </h3>
                       <?php endif; ?>

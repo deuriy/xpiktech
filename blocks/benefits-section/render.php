@@ -32,7 +32,7 @@ if (! empty($block['className'])) {
             <?php endif; ?>
 
             <?php if ($benefit['title']): ?>
-              <h3 class="benefits-block__title">
+              <h3 class="benefits-block__title" aria-level="2">
                 <?php echo $benefit['title'] ?>
               </h3>
             <?php endif; ?>

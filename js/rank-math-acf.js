@@ -7,7 +7,6 @@
         return;
     }
 
-    // Разбираем HTML без вставки в страницу редактора.
     const parsed = new DOMParser().parseFromString(
         data.html,
         'text/html'
@@ -23,7 +22,6 @@
         'rank_math_content',
         'xpiktech/rendered-acf-content',
         function () {
-            // Заменяем источник целиком, а не добавляем повторно.
             return renderedContent;
         },
         999

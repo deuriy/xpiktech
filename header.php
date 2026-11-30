@@ -37,17 +37,17 @@
 					<?php the_custom_logo(); ?>
 				</div>
 
-				<nav id="site-navigation" class="main-navigation main-navigation--mobile">
+				<nav id="site-navigation-mobile" class="main-navigation main-navigation--mobile" aria-label="Mobile menu">
 					<?php
 					wp_nav_menu(
 						array(
 							'theme_location' => 'menu-1',
-							'menu_id'        => 'primary-menu',
+							'menu_id'        => 'primary-menu-mobile',
 							'menu_class'      => 'main-navigation__list',
 						)
 					);
 					?>
-				</nav><!-- #site-navigation -->
+				</nav><!-- #site-navigation-mobile -->
 
 				<div class="offcanvas__footer">
 					<div class="buttons-list buttons-list--offcanvas offcanvas__buttons-list">

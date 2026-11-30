@@ -18,6 +18,7 @@ import postcss from "gulp-postcss";
 import path from "path";
 import autoprefixer from "autoprefixer";
 import svgInliner from "postcss-inline-svg"; //({ paths: [__dirname] });
+import extractSvg from "./postcss-extract-svg.js";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import browserSync from "browser-sync";
@@ -33,7 +34,7 @@ const argv = yargs(hideBin(process.argv))
     type: "string",
     description: "target environment",
     choices: ["dev", "prod"],
-    default: "dev",
+    default: "prod",
   })
   .option("output", {
     alias: "o",
@@ -74,7 +75,7 @@ function scripts() {
   return src(CONFIG.scriptsSrc)
     .pipe(
       scriptsBuilder({
-        sourcemap: IS_DEV_MODE ? "inline" : false,
+        sourcemap: IS_DEV_MODE ? "linked" : false,
         define: { __DEBUG__: IS_DEV_MODE.toString() },
         minifyWhitespace: true,
         minifyIdentifiers: false,
@@ -114,13 +115,18 @@ async function styles() {
 
   if (IS_PROD_MODE) {
     const cssnano = (await import("cssnano")).default;
-    const csso = (await import("postcss-csso")).default;
 
     plugins.unshift(
       cssnano({
-        preset: ["advanced"],
-      }),
-      csso
+        preset: ["default"],
+      })
+    );
+
+    plugins.push(
+      extractSvg({
+        dir: path.join(themeDir, "images/css-svg"),
+        urlPrefix: "images/css-svg/",
+      })
     );
   }
 
@@ -137,7 +143,7 @@ async function styles() {
           .on("error", sass.logError)
       )
       .pipe(postcss(plugins))
-      .pipe(gulpIf(IS_DEV_MODE, sourcemaps.write()))
+      .pipe(gulpIf(IS_DEV_MODE, sourcemaps.write(".")))
       //.pipe(gulpChanged(CONFIG.stylesDist, { hasChanged: changed.compareContents }))
       // .pipe(require("gulp-debug")())
       .pipe(dest(CONFIG.stylesDist))

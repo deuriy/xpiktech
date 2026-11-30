@@ -263,9 +263,18 @@ const initTimeline = () => {
     }
   }
 
-  window.addEventListener('scroll', updateTimeline, { passive: true });
-  window.addEventListener('resize', updateTimeline);
-  timeline.addEventListener('scroll', updateTimeline, { passive: true });
+  let timelineFrame = 0;
+  function scheduleTimeline() {
+    if (timelineFrame) return;
+    timelineFrame = requestAnimationFrame(() => {
+      timelineFrame = 0;
+      updateTimeline();
+    });
+  }
+
+  window.addEventListener('scroll', scheduleTimeline, { passive: true });
+  window.addEventListener('resize', scheduleTimeline);
+  timeline.addEventListener('scroll', scheduleTimeline, { passive: true });
 
   updateTimeline();
 };

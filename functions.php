@@ -138,41 +138,70 @@ function xpiktech_widgets_init()
 }
 add_action('widgets_init', 'xpiktech_widgets_init');
 
+function xpiktech_asset_version($relative_path)
+{
+	$file = get_template_directory() . $relative_path;
+
+	return file_exists($file) ? (string) filemtime($file) : _S_VERSION;
+}
+
+function xpiktech_enqueue_deferred_script($handle, $relative_path)
+{
+	wp_enqueue_script(
+		$handle,
+		get_template_directory_uri() . $relative_path,
+		array(),
+		xpiktech_asset_version($relative_path),
+		array('strategy' => 'defer', 'in_footer' => false)
+	);
+}
+
 /**
  * Enqueue scripts and styles.
  */
 function xpiktech_scripts()
 {
-	wp_enqueue_style('xpiktech-style', get_stylesheet_uri(), array(), _S_VERSION);
+	wp_enqueue_style('xpiktech-style', get_stylesheet_uri(), array(), xpiktech_asset_version('/style.css'));
 	wp_style_add_data('xpiktech-style', 'rtl', 'replace');
 
-	wp_enqueue_script('xpiktech-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true);
+	wp_enqueue_script('xpiktech-navigation', get_template_directory_uri() . '/js/navigation.js', array(), xpiktech_asset_version('/js/navigation.js'), true);
 
 	if (is_singular() && comments_open() && get_option('thread_comments')) {
 		wp_enqueue_script('comment-reply');
 	}
 
-	wp_enqueue_script('app', get_template_directory_uri() . '/js/app.js');
+	xpiktech_enqueue_deferred_script('app', '/js/app.js');
 
 	if (is_front_page()) {
-		wp_enqueue_script('homepage-2', get_template_directory_uri() . '/js/homepage-2.js');
+		xpiktech_enqueue_deferred_script('homepage-2', '/js/homepage-2.js');
 	} elseif (is_page('ai-email-automation-order-entry-from-email')) {
-		wp_enqueue_script('page', get_template_directory_uri() . '/js/about.js');
+		xpiktech_enqueue_deferred_script('page', '/js/about.js');
 	} elseif (is_page('why-xpiktech')) {
-		wp_enqueue_script('why-xpiktech', get_template_directory_uri() . '/js/why-xpiktech.js');
+		xpiktech_enqueue_deferred_script('why-xpiktech', '/js/why-xpiktech.js');
 	} elseif (is_page('ai-business-process-automation')) {
-		wp_enqueue_script('index', get_template_directory_uri() . '/js/index.js');
+		xpiktech_enqueue_deferred_script('index', '/js/index.js');
 	} elseif (is_page('private-ai-solutions')) {
-		wp_enqueue_script('zdr', get_template_directory_uri() . '/js/zdr.js');
+		xpiktech_enqueue_deferred_script('zdr', '/js/zdr.js');
 	} elseif (is_page('services')) {
-		wp_enqueue_script('services-page', get_template_directory_uri() . '/js/services-page.js');
+		xpiktech_enqueue_deferred_script('services-page', '/js/services-page.js');
 	} elseif (is_page('ai-assisted-software-development')) {
-		wp_enqueue_script('ai-software-development', get_template_directory_uri() . '/js/ai-software-development.js');
+		xpiktech_enqueue_deferred_script('ai-software-development', '/js/ai-software-development.js');
 	} elseif (is_single()) {
 		wp_enqueue_script('article', get_template_directory_uri() . '/js/article.js');
 	}
 }
 add_action('wp_enqueue_scripts', 'xpiktech_scripts');
+
+add_action('init', function () {
+	remove_action('wp_head', 'print_emoji_detection_script', 7);
+	remove_action('wp_print_styles', 'print_emoji_styles');
+	remove_action('admin_print_scripts', 'print_emoji_detection_script');
+	remove_action('admin_print_styles', 'print_emoji_styles');
+	remove_filter('the_content_feed', 'wp_staticize_emoji');
+	remove_filter('comment_text_rss', 'wp_staticize_emoji');
+	remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+	add_filter('emoji_svg_url', '__return_false');
+});
 
 /**
  * Implement the Custom Header feature.
@@ -324,8 +353,14 @@ add_action('wp_head', function() {
 // }
 
 //заставляем RankMath SEO читать ACF внутри Gutenberg
-add_action('enqueue_block_editor_assets', function () {
+add_action('admin_enqueue_scripts', function () {
     global $post;
+
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+
+    if (! $screen || ! $screen->is_block_editor()) {
+        return;
+    }
 
     if (
         ! $post instanceof WP_Post ||
@@ -361,4 +396,280 @@ add_action('enqueue_block_editor_assets', function () {
         ) . ';',
         'before'
     );
-});
+}, 20);
+
+add_filter('rank_math/links/content', function ($content, $post_id) {
+    if (! has_blocks($content)) {
+        return $content;
+    }
+
+    $GLOBALS['post'] = get_post($post_id);
+    setup_postdata($GLOBALS['post']);
+    $html = do_blocks($content);
+    wp_reset_postdata();
+
+    return $html;
+}, 10, 2);
+
+add_action('wp_head', function () {
+	$fonts_uri = get_template_directory_uri() . '/fonts/';
+
+	foreach (array('subset-Lufga-Regular', 'subset-Lufga-Medium', 'subset-Lufga-SemiBold') as $font) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url($fonts_uri . $font . '.woff2')
+		);
+	}
+}, 1);
+
+add_action('wp_enqueue_scripts', function () {
+	$scripts = wp_scripts();
+
+	if (! wp_script_is('cloudflare-turnstile', 'enqueued') || empty($scripts->registered['cloudflare-turnstile'])) {
+		return;
+	}
+
+	$src = $scripts->registered['cloudflare-turnstile']->src;
+	wp_dequeue_script('cloudflare-turnstile');
+
+	wp_register_script('xpiktech-turnstile-lazy', false, array(), null, true);
+	wp_enqueue_script('xpiktech-turnstile-lazy');
+	wp_add_inline_script('xpiktech-turnstile-lazy', sprintf(<<<'JS'
+(function () {
+	var src = %s, loading = false;
+	var FIELD = '[name="_wpcf7_turnstile_response"]';
+
+	function load() {
+		if (loading) return;
+		loading = true;
+		var s = document.createElement('script');
+		s.src = src;
+		s.async = true;
+		document.head.appendChild(s);
+	}
+
+	['focusin', 'pointerdown', 'touchstart'].forEach(function (type) {
+		document.addEventListener(type, function (e) {
+			var t = e.target;
+			if (t && t.closest && t.closest('.wpcf7, [data-fancybox]')) load();
+		}, { capture: true, passive: true });
+	});
+
+	function observe() {
+		var forms = document.querySelectorAll('.wpcf7');
+		if (!forms.length) return;
+		if (!('IntersectionObserver' in window)) { load(); return; }
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) { load(); io.disconnect(); }
+			});
+		}, { rootMargin: '300px 0px' });
+		forms.forEach(function (f) { io.observe(f); });
+	}
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', observe);
+	} else {
+		observe();
+	}
+
+	document.addEventListener('submit', function (e) {
+		var form = e.target;
+		if (!form || !form.closest || !form.closest('.wpcf7') || !form.querySelector('.cf-turnstile')) return;
+		if (form.dataset.xpkTsRetry) { delete form.dataset.xpkTsRetry; return; }
+		var field = form.querySelector(FIELD);
+		if (field && field.value) return;
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		load();
+		var tries = 0, timer = setInterval(function () {
+			var f = form.querySelector(FIELD);
+			if ((f && f.value) || ++tries > 60) {
+				clearInterval(timer);
+				form.dataset.xpkTsRetry = '1';
+				if (form.requestSubmit) { form.requestSubmit(); } else { form.submit(); }
+			}
+		}, 250);
+	}, true);
+
+	document.addEventListener('wpcf7submit', function () {
+		if (window.turnstile) window.turnstile.reset();
+	});
+})();
+JS, wp_json_encode($src)));
+}, 20);
+
+function xpiktech_delay_third_party_scripts($html)
+{
+	if (! is_string($html) || false === stripos($html, '</html>')) {
+		return $html;
+	}
+
+	return preg_replace_callback('#<script\b([^>]*)>(.*?)</script>#is', function ($m) {
+		$attrs = $m[1];
+		$body  = $m[2];
+
+		if (preg_match('#\bsrc=["\'](https://www\.googletagmanager\.com/gtag/js[^"\']*)["\']#i', $attrs, $src)) {
+			return '<script type="xpk/delay" data-xpk-src="' . esc_attr(html_entity_decode($src[1])) . '"></script>';
+		}
+		if (false === stripos($attrs, 'src=') && false !== strpos($body, 'mc.yandex.ru/metrika/tag.js')) {
+			$attrs = preg_replace('#\btype=["\'][^"\']*["\']#i', '', $attrs);
+			return '<script type="xpk/delay"' . $attrs . '>' . $body . '</script>';
+		}
+
+		return $m[0];
+	}, $html);
+}
+
+add_action('template_redirect', function () {
+	if (is_admin() || is_feed() || is_customize_preview() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+		return;
+	}
+	ob_start('xpiktech_delay_third_party_scripts');
+}, 1);
+
+add_action('wp_head', function () {
+	?>
+<script>
+(function () {
+	var events = ['pointerdown', 'keydown', 'touchstart', 'scroll', 'mousemove', 'wheel'], started = false;
+	function start() {
+		if (started) return;
+		started = true;
+		events.forEach(function (e) { removeEventListener(e, start, { passive: true }); });
+		var run = function () {
+			document.querySelectorAll('script[type="xpk/delay"]').forEach(function (old) {
+				var s = document.createElement('script');
+				if (old.dataset.xpkSrc) { s.src = old.dataset.xpkSrc; s.async = true; } else { s.text = old.text; }
+				old.parentNode.replaceChild(s, old);
+			});
+		};
+		if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+	}
+	events.forEach(function (e) { addEventListener(e, start, { passive: true }); });
+})();
+</script>
+	<?php
+}, 1);
+
+function xpiktech_icon_label($attrs, $inner)
+{
+	$class = preg_match('#\bclass=["\']([^"\']*)["\']#i', $attrs, $m) ? ' ' . $m[1] . ' ' : '';
+	$href  = preg_match('#\bhref=["\']([^"\']*)["\']#i', $attrs, $m) ? $m[1] : '';
+	$all   = $class . ' ' . $inner;
+
+	$rules = array(
+		'menu-toggle'                       => 'Open menu',
+		'offcanvas__close-btn'              => 'Close menu',
+		'voice-control__header-close-btn'   => 'Close voice assistant',
+		'voice-control__close-btn'          => 'Close voice assistant',
+		'voice-control__micro-btn'          => 'Start voice input',
+		'voice-control__actions-list-btn'   => 'Show voice commands',
+		'play-btn'                          => 'Play video',
+		'successful-message__show-form-btn' => 'Send another message',
+		'ico--linkedin'                     => 'XPikTech on LinkedIn',
+		'ico--telegram'                     => 'XPikTech on Telegram',
+		'ico--email'                        => 'Email XPikTech',
+	);
+	foreach ($rules as $needle => $label) {
+		if (false !== strpos($all, $needle)) {
+			return $label;
+		}
+	}
+	if (preg_match('#[\s_-]prev(-btn)?[\s_]|--prev\b|__prev\b#', $class)) {
+		return 'Previous slide';
+	}
+	if (preg_match('#[\s_-]next(-btn)?[\s_]|--next\b|__next\b#', $class)) {
+		return 'Next slide';
+	}
+	if ('#contact-form-popup' === $href || '#' === $href) {
+		return 'Contact us';
+	}
+
+	return '';
+}
+
+function xpiktech_add_icon_labels($html)
+{
+	if (! is_string($html) || false === stripos($html, '</html>')) {
+		return $html;
+	}
+
+	return preg_replace_callback(
+		'#<(a|button)\b([^>]*)>((?:\s*<span\s+class="ico\b[^"]*"\s*>\s*</span>)*\s*)</\1>#i',
+		function ($m) {
+			if (false !== stripos($m[2], 'aria-label')) {
+				return $m[0];
+			}
+			$label = xpiktech_icon_label($m[2], $m[3]);
+			if ('' === $label) {
+				return $m[0];
+			}
+			$inner = preg_replace('#<span\s+class="(ico\b[^"]*)"#i', '<span aria-hidden="true" class="$1"', $m[3]);
+
+			return '<' . $m[1] . $m[2] . ' aria-label="' . esc_attr($label) . '">' . $inner . '</' . $m[1] . '>';
+		},
+		$html
+	);
+}
+
+add_action('template_redirect', function () {
+	if (is_admin() || is_feed() || is_customize_preview() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+		return;
+	}
+	ob_start('xpiktech_add_icon_labels');
+}, 2);
+
+function xpiktech_eager_first_images($html)
+{
+	if (! is_string($html) || false === stripos($html, '</html>')) {
+		return $html;
+	}
+
+	$body = stripos($html, '<body');
+	if (false === $body) {
+		return $html;
+	}
+
+	$count = 0;
+	$tail  = preg_replace_callback('#<img\b[^>]*>#i', function ($m) use (&$count) {
+		if ($count >= 12) {
+			return $m[0];
+		}
+		if (preg_match('#class=["\'][^"\']*popup#i', $m[0])) {
+			return $m[0];
+		}
+		$count++;
+
+		return preg_replace('#\sloading=(["\'])lazy\1#i', '', $m[0]);
+	}, substr($html, $body));
+
+	return substr($html, 0, $body) . $tail;
+}
+
+add_action('template_redirect', function () {
+	if (is_admin() || is_feed() || is_customize_preview() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+		return;
+	}
+	ob_start('xpiktech_eager_first_images');
+}, 3);
+
+define('XPK_NOFX_CSS', '.wrapper{background-image:radial-gradient(ellipse 60% 40% at 85% 0%,rgba(45,193,167,.18),transparent 70%)!important}.hero-block{background-image:linear-gradient(135deg,#10b2ae,#d7ff00,#f0fcab)!important}.hero-block:after{background-image:linear-gradient(135deg,#abe5e2,#95ccc7,#2dc1a7,#abe5b8)!important}.hero-block--style-2{background-image:linear-gradient(135deg,#d7ff00,#2dc1a7,#abe5b8)!important}.hero-block--style-2:after{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.hero-block--services-page,.hero-block--services-page:after{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.hero-block--ai-software-development{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.hero-block--smart-ai-catalog:after{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#95ccc7,#abe5b8)!important}.service-block--extended .service-block__back{background-image:linear-gradient(#f0fcab,#f0fcab)!important}.footer__container{background-image:linear-gradient(#005e59,#005e59)!important}.checkmarks-list--lightgreen-bg-style .checkmarks-list__item{background-image:linear-gradient(#79cc3d,#79cc3d)!important}.tariff-block{background-image:linear-gradient(135deg,#2dc1a7,#005e59)!important}.tariff-block--style-2{background-image:linear-gradient(#3dc6ac,#3dc6ac)!important}.tariff-block--style-3{background-image:linear-gradient(135deg,#20ffa5,#f2f215)!important}.tariff-block--smart-catalog .tariff-block__title{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#abe5b8)!important}.statistics-running-line-section__container{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.what-we-build-section--solutions-page-style .what-we-build-section__text-wrapper{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.stats-tile{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.budget-block--lightgreen-style{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.why-clients-stay-block--lightgreen-style{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#abe5b8)!important}.swiper-btn:before{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.cooperation-options-block--ways-to-run-style .cooperation-options-block__title{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#abe5b8)!important}.cooperation-compare-block{background-image:linear-gradient(135deg,#2dc1a7,#abe5b8)!important}.cooperation-compare-tabs__header{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#abe5b8)!important}.deployment-section__text-wrapper{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.deployment-section--services-page-style .deployment-section__text-wrapper{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.deployment-section--smart-ai-catalog-style .deployment-section__text-wrapper{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}.engineer-block{background-image:linear-gradient(#0d9e80,#0d9e80)!important}.ai-getting-started-section__container{background-image:linear-gradient(135deg,#95ccc7,#2dc1a7,#abe5b8)!important}@media(max-width:767px){.hero-block:after{background-image:linear-gradient(135deg,#abe5e2,#95ccc7,#2dc1a7,#abe5b8)!important}.hero-block--style-2:after{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#95ccc7,#abe5b8)!important}.hero-block--smart-ai-catalog:after{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#95ccc7,#abe5b8)!important}.deployment-section--smart-ai-catalog-style .deployment-section__text-wrapper{background-image:linear-gradient(135deg,#005e59,#2dc1a7,#95ccc7,#abe5b8)!important}}@media(min-width:768px){.ai-solutions-section__block-img-wrapper:before,.ai-solutions-section__block-title-wrapper:before{background-image:linear-gradient(#33bf8c,#33bf8c)!important}}');
+
+add_action('wp_head', function () {
+	if (empty($_GET['nofx'])) {
+		return;
+	}
+	echo '<style id="xpk-nofx">' . XPK_NOFX_CSS . '</style>' . "\n";
+	?>
+<script>
+document.addEventListener('click', function (e) {
+	var a = e.target.closest && e.target.closest('a[href]');
+	if (!a || a.getAttribute('href').charAt(0) === '#') return;
+	var u = new URL(a.href, location.href);
+	if (u.origin !== location.origin || u.searchParams.has('nofx')) return;
+	u.searchParams.set('nofx', '1');
+	a.href = u.href;
+}, true);
+</script>
+	<?php
+}, 100);

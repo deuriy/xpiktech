@@ -31,7 +31,7 @@ if (! empty($block['className'])) {
               <?php endif; ?>
 
               <?php if ($service_block['title']): ?>
-                <h3 class="service-block__title grad-text">
+                <h3 class="service-block__title grad-text" aria-level="2">
                   <?php echo wp_kses_post($service_block['title']) ?>
                 </h3>
               <?php endif; ?>

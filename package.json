@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "gulp build",
-    "dev": "nodemon --watch gulpfile.js --watch package.json --ext js,json,scss,pug --exec gulp dev"
+    "build": "gulp build --env prod",
+    "build:dev": "gulp build --env dev",
+    "dev": "nodemon --watch gulpfile.js --watch package.json --ext js,json,scss,pug --exec \"gulp dev --env dev\""
   },
   "type": "module",
   "repository": {
