@@ -1,0 +1,52 @@
+.table-contents {
+  padding: 24px;
+  background: #F3F3F3;
+  border-radius: 20px;
+
+  &__title {
+    margin-bottom: 21px;
+    font-size: 18px;
+  }
+
+  &__list {
+    list-style: none;
+  }
+
+  &__item {
+    font-size: 14px;
+    line-height: 1.35;
+
+    & + & {
+      // margin-top: 37px;
+      margin-top: 12px;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 13px;
+    // padding-left: 13px;
+    color: #616B6B;
+    text-decoration: none;
+    // @extend .transition;
+
+    &::before {
+      content: '';
+      width: 3px;
+      height: 40px;
+      border-radius: 2px;
+      @extend .transition;
+    }
+
+    &--active {
+      font-size: 14px;
+
+      &::before {
+        background: #005E59;
+      }
+    }
+  }
+}

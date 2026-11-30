@@ -168,6 +168,8 @@ function xpiktech_scripts()
 		wp_enqueue_script('services-page', get_template_directory_uri() . '/js/services-page.js');
 	} elseif (is_page('ai-assisted-software-development')) {
 		wp_enqueue_script('ai-software-development', get_template_directory_uri() . '/js/ai-software-development.js');
+	} elseif (is_single()) {
+		wp_enqueue_script('article', get_template_directory_uri() . '/js/article.js');
 	}
 }
 add_action('wp_enqueue_scripts', 'xpiktech_scripts');
@@ -191,6 +193,11 @@ require get_template_directory() . '/inc/template-functions.php';
  * Customizer additions.
  */
 require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Helper functions related to post objects.
+ */
+require get_template_directory() . '/inc/post.php';
 
 /**
  * Load Jetpack compatibility file.

@@ -45,4 +45,21 @@
       color: #525252;
     }
   }
+
+  &--article-header {
+    .breadcrumbs__item:not(:last-child)::after {
+      color: #fff;
+      opacity: 0.75;
+    }
+
+    .breadcrumbs__link {
+      opacity: 0.75;
+    }
+
+    .breadcrumbs__text {
+      font-weight: 500;
+      opacity: 1;
+      color: #79CC3D;
+    }
+  }
 }
