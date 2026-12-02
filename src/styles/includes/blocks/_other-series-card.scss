@@ -1,20 +1,55 @@
 .other-series-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  padding: 24px;
-  border: 1px solid #e1e9e6;
-  border-radius: 20px;
-  background: #fff;
-  color: #172424;
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-areas: "wrapper";
+  border-radius: 18px;
   text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  @extend .transition;
 
-  &:hover,
-  &:focus-visible {
-    transform: translateY(-3px);
-    border-color: #9dc9b0;
-    box-shadow: 0 12px 30px rgba(23, 36, 36, 0.08);
+  // &:hover,
+  // &:focus-visible {
+  //   transform: translateY(-3px);
+  //   border-color: #9dc9b0;
+  //   box-shadow: 0 12px 30px rgba(23, 36, 36, 0.08);
+  // }
+
+  &__img-wrapper,
+  &__text-wrapper {
+    z-index: 1;
+    grid-area: wrapper;
+    max-height: 106px;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  &__img-wrapper {
+    display: grid;
+    align-content: center;
+  }
+
+  &__img {
+    height: auto;
+  }
+
+  &__text-wrapper {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "icon parts circle" "icon name circle" "icon stats circle";
+    gap: 2px 18px;
+    padding: 20px;
+    background: url("data:image/svg+xml,%3Csvg width='420' height='106' viewBox='0 0 420 106' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0H41V106H40V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M80 0H81V106H80V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M120 0H121V106H120V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M160 0H161V106H160V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M200 0H201V106H200V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M240 0H241V106H240V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M280 0H281V106H280V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M320 0H321V106H320V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M360 0H361V106H360V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M400 0H401V106H400V0Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M0 40H420V41H0V40Z' fill='white' fill-opacity='0.05'/%3E%3Cpath d='M0 80H420V81H0V80Z' fill='white' fill-opacity='0.05'/%3E%3C/svg%3E%0A") center no-repeat, linear-gradient(90deg, rgba(0, 41, 38, 0.96) 0%, rgba(0, 56, 51, 0.86) 55%, rgba(0, 77, 71, 0.55) 100%);
+
+    &::after {
+      grid-area: circle;
+      align-self: center;
+      content: '';
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #79CC3D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23003330' d='M12.752 4v6.5a.75.75 0 1 1-1.5 0V5.813l-6.72 6.718a.751.751 0 1 1-1.062-1.063l6.72-6.718H5.501a.75.75 0 1 1 0-1.5h6.5a.75.75 0 0 1 .75.75'/%3E%3C/svg%3E") center / 16px no-repeat;
+      @extend .transition;
+    }
   }
 
   &__header {
@@ -25,13 +60,15 @@
     margin-bottom: 22px;
   }
 
-  &__icon {
+  &__icon-wrapper {
+    grid-area: icon;
+    align-self: center;
     display: grid;
-    width: 64px;
-    height: 64px;
     place-items: center;
-    border-radius: 18px;
-    background: #edf7f0;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #fff;
 
     img {
       width: 42px;
@@ -40,42 +77,67 @@
     }
   }
 
-  &__arrow {
-    display: grid;
-    width: 40px;
-    height: 40px;
-    place-items: center;
-    border-radius: 50%;
-    background: #8bd347;
-    color: #005e59;
-
-    svg {
-      width: 20px;
-      height: 20px;
-    }
-  }
-
   &__parts {
-    margin-bottom: 8px;
-    color: #00995f;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.07em;
+    color: #79CC3D;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
   }
 
   &__name {
-    margin: 0 0 18px;
-    color: #172424;
-    font-size: 22px;
-    line-height: 1.3;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.3125;
+    color: #fff;
   }
 
-  &__details {
+  &__stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
+    gap: 8px 11px;
     margin-top: auto;
     color: #616b6b;
     font-size: 14px;
+  }
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    height: 18px;
+    border-radius: 9px;
+    @extend .transition;
+  }
+
+  &::before {
+    top: -12px;
+    right: 24px;
+    left: 24px;
+    background: rgba(32, 158, 109, 0.25);
+  }
+
+  &::after {
+    top: -6px;
+    right: 12px;
+    left: 12px;
+    background: rgba(32, 158, 109, 0.55);
+  }
+
+  &:hover {
+    box-shadow: 0 14px 28px rgba(0, 51, 48, 0.3);
+
+    &::before {
+      background: rgba(121, 204, 61, 0.45);
+    }
+
+    &::after {
+      background: rgba(121, 204, 61, 0.75);
+    }
+
+    .other-series-card__text-wrapper {
+      &::after {
+        background-color: #fff;
+      }
+    }
   }
 }

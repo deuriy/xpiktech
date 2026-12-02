@@ -35,6 +35,10 @@ get_header();
 		endwhile; // End of the loop.
 		?>
 
+		<div class="bottom-sidebar">
+			<?php dynamic_sidebar( 'bottom' ); ?>
+		</div>
+
 	</main><!-- #main -->
 
 <?php

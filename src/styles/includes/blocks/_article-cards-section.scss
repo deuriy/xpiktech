@@ -34,4 +34,8 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 20px;
   }
+
+  &__series-cards {
+    margin-top: 3px;
+  }
 }

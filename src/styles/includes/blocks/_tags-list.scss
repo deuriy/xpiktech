@@ -3,4 +3,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+
+  &--article-card {
+    gap: 6px;
+  }
 }

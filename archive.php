@@ -85,6 +85,9 @@ get_header();
 						'category'     => $other_category,
 						'post_count'   => count( $other_post_ids ),
 						'reading_time' => $other_reading_time,
+						'image_id'      => function_exists( 'get_field' )
+							? absint( get_field( 'series_image', 'category_' . $other_category->term_id ) )
+							: 0,
 						'icon_id'      => function_exists( 'get_field' )
 							? absint( get_field( 'icon', 'category_' . $other_category->term_id ) )
 							: 0,
@@ -116,12 +119,28 @@ get_header();
 								</nav>
 
 								<div class="category-header__heading">
-									<div class="category-header__icon" aria-hidden="true">
-										<!-- <svg viewBox="0 0 40 40" fill="none">
-											<path d="m14 13-7 7 7 7m12-14 7 7-7 7m-4-16-4 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg> -->
-									</div>
-									<div>
+									<?php
+										$category_icon_id = function_exists( 'get_field' )
+											? absint( get_field( 'icon', 'category_' . $category->term_id ) )
+											: 0;
+									?>
+
+									<?php if ( $category_icon_id ) : ?>
+										<div class="category-header__icon-wrapper" aria-hidden="true">
+											<!-- <span class="other-series__icon" aria-hidden="true"> -->
+												<?php //echo wp_get_attachment_image( $category_icon_id, 'thumbnail' ); ?>
+												<?php if (is_svg_by_attachment_id($category_icon_id)): ?>
+													<?php echo get_svg_inline_by_id($category_icon_id) ?>
+												<?php else: ?>
+													<?php echo wp_get_attachment_image($category_icon_id, 'full', '', array('class' => 'category-header__icon')); ?>
+												<?php endif; ?>
+											<!-- </span> -->
+											<!-- <svg viewBox="0 0 40 40" fill="none">
+												<path d="m14 13-7 7 7 7m12-14 7 7-7 7m-4-16-4 18" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+											</svg> -->
+										</div>
+									<?php endif; ?>
+									<div class="category-header__heading-text">
 										<div class="category-header__series-count">
 											<?php
 											printf(
@@ -150,12 +169,13 @@ get_header();
 
 								<div class="category-header__stats">
 									<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
-										<div class="category-header__stat category-header__stat--reading-time">
-											<span><?php printf( esc_html__( '%s min total', 'xpiktech' ), esc_html( number_format_i18n( $total_reading_time ) ) ); ?></span>
+										<div class="stat-item stat-item--reading-time">
+											<?php printf( esc_html__( '%s min total', 'xpiktech' ), esc_html( number_format_i18n( $total_reading_time ) ) ); ?>
 										</div>
 									<?php endif; ?>
-									<div class="category-header__stat category-header__stat--article-count">
-										<span><?php printf( esc_html__( '%s articles', 'xpiktech' ), esc_html( number_format_i18n( count( $series_posts ) ) ) ); ?></span>
+
+									<div class="stat-item stat-item--article-count">
+										<?php printf( esc_html__( '%s articles', 'xpiktech' ), esc_html( number_format_i18n( count( $series_posts ) ) ) ); ?>
 									</div>
 								</div>
 							</div>
@@ -221,16 +241,18 @@ get_header();
 				if ( $category instanceof WP_Term ) :
 					?>
 					<div class="other-series-cards article-cards-section__series-cards" aria-labelledby="other-series-title">
-						<h2 class="other-series-cards__title" id="other-series-title">
-							<?php esc_html_e( 'Other Series', 'xpiktech' ); ?>
-						</h2>
+						<div class="other-series-cards__header">
+							<h2 class="other-series-cards__title" id="other-series-title">
+								<?php esc_html_e( 'Other Series', 'xpiktech' ); ?>
+							</h2>
 
-						<div class="other-series-cards__description">
-							<?php esc_html_e( 'Long reads, split into parts', 'xpiktech' ); ?>
+							<div class="other-series-cards__description">
+								<?php esc_html_e( 'Long reads, split into parts', 'xpiktech' ); ?>
+							</div>
 						</div>
 
 						<?php if ( $other_series ) : ?>
-							<div class="other-series-cards__grid">
+							<div class="other-series-cards__items">
 								<?php foreach ( $other_series as $series ) : ?>
 									<?php
 									$other_category = $series['category'];
@@ -240,50 +262,60 @@ get_header();
 										continue;
 									}
 									?>
-									<a class="other-series-card" href="<?php echo esc_url( $category_link ); ?>">
-										<div class="other-series-card__header">
-											<?php if ( $series['icon_id'] ) : ?>
-												<span class="other-series__icon" aria-hidden="true">
-													<?php echo wp_get_attachment_image( $series['icon_id'], 'thumbnail' ); ?>
-												</span>
+									<a class="other-series-card other-series-cards__item" href="<?php echo esc_url( $category_link ); ?>">
+										<div class="other-series-card__img-wrapper">
+											<?php if (is_svg_by_attachment_id($series['image_id'])): ?>
+												<?php echo get_svg_inline_by_id($series['image_id']) ?>
+											<?php else: ?>
+												<?php echo wp_get_attachment_image($series['image_id'], 'full', '', array('class' => 'other-series-card__img')); ?>
 											<?php endif; ?>
-											<span class="other-series-card__arrow" aria-hidden="true">
-												<svg viewBox="0 0 24 24" fill="none">
-													<path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-												</svg>
-											</span>
 										</div>
-										<span class="other-series-card__parts">
-											<?php
-											printf(
-												/* translators: %s: Number of articles in the series. */
-												esc_html__( '%s PARTS', 'xpiktech' ),
-												esc_html( number_format_i18n( $series['post_count'] ) )
-											);
-											?>
-										</span>
-										<h3 class="other-series-card__name"><?php echo esc_html( $other_category->name ); ?></h3>
-										<div class="other-series-card__details">
-											<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
-												<span>
-													<?php
-													printf(
-														/* translators: %s: Total reading time in minutes. */
-														esc_html__( '%s min', 'xpiktech' ),
-														esc_html( number_format_i18n( $series['reading_time'] ) )
-													);
-													?>
-												</span>
+
+										<div class="other-series-card__text-wrapper">
+											<?php if ( $series['icon_id'] ) : ?>
+												<div class="other-series-card__icon-wrapper" aria-hidden="true">
+													<?php if (is_svg_by_attachment_id($series['icon_id'])): ?>
+														<?php echo get_svg_inline_by_id($series['icon_id']) ?>
+													<?php else: ?>
+														<?php echo wp_get_attachment_image($series['icon_id'], 'full', '', array('class' => 'other-series-card__icon')); ?>
+													<?php endif; ?>
+												</div>
 											<?php endif; ?>
-											<span>
+											
+											<div class="other-series-card__parts">
 												<?php
 												printf(
-													/* translators: %s: Number of articles in the category. */
-													esc_html__( '%s articles', 'xpiktech' ),
+													/* translators: %s: Number of articles in the series. */
+													esc_html__( '%s PARTS', 'xpiktech' ),
 													esc_html( number_format_i18n( $series['post_count'] ) )
 												);
 												?>
-											</span>
+											</div>
+
+											<h3 class="other-series-card__name"><?php echo esc_html( $other_category->name ); ?></h3>
+
+											<div class="other-series-card__stats">
+												<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
+													<div class="stat-item stat-item--other-series-card stat-item--reading-time">
+														<?php
+														printf(
+															/* translators: %s: Total reading time in minutes. */
+															esc_html__( '%s min', 'xpiktech' ),
+															esc_html( number_format_i18n( $series['reading_time'] ) )
+														);
+														?>
+													</div>
+												<?php endif; ?>
+												<div class="stat-item stat-item--other-series-card stat-item--article-count">
+													<?php
+													printf(
+														/* translators: %s: Number of articles in the category. */
+														esc_html__( '%s articles', 'xpiktech' ),
+														esc_html( number_format_i18n( $series['post_count'] ) )
+													);
+													?>
+												</div>
+											</div>
 										</div>
 									</a>
 								<?php endforeach; ?>

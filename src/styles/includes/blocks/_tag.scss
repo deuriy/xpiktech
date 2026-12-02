@@ -43,4 +43,19 @@
       }
     }
   }
+
+  &--article-card {
+    padding: 6px 9px;
+    border-color: #fff;
+    font-size: 13px;
+    line-height: 1.3076923077;
+    
+    &:first-child {
+      background: rgba(0, 94, 89, 0.92);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(0, 38, 33, 0.25);
+      color: #fff;
+      border-radius: 100px;
+    }
+  }
 }

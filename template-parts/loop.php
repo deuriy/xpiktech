@@ -19,9 +19,9 @@ $tags = get_the_tags();
 		</a>
 
 		<?php if ( $tags ) : ?>
-			<ul class="article-card__tags tags-list">
+			<ul class="tags-list tags-list--article-card article-card__tags">
 				<?php foreach ( $tags as $tag ) : ?>
-					<li class="tag article-card__tag">
+					<li class="tag tag--article-card">
 						<?php echo esc_html( $tag->name ); ?>
 					</li>
 				<?php endforeach; ?>
@@ -35,7 +35,7 @@ $tags = get_the_tags();
 		</div>
 
 		<h2 class="article-card__title grad-text">
-			<a href="<?php echo esc_url( get_permalink() ); ?>" rel="bookmark">
+			<a href="<?php echo esc_url( get_permalink() ); ?>" class="article-card__title-link">
 				<?php the_title(); ?>
 			</a>
 		</h2>
