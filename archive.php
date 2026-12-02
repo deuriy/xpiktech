@@ -50,7 +50,7 @@ get_header();
 				$other_categories = get_categories(
 					array(
 						'hide_empty' => true,
-						'exclude'    => array( (int) $category->term_id ),
+						'exclude'    => array( (int) $category->term_id, (int) get_option( 'default_category' ) ),
 						'orderby'    => 'name',
 						'order'      => 'ASC',
 					)
@@ -107,7 +107,7 @@ get_header();
 											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Blog', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
-											<span class="breadcrumbs__text category-header__series-label"><?php esc_html_e( 'Article Series', 'xpiktech' ); ?></span>
+											<a href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Article Series', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
 											<span class="breadcrumbs__text"><?php echo esc_html( $category->name ); ?></span>
@@ -150,19 +150,11 @@ get_header();
 
 								<div class="category-header__stats">
 									<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
-										<div class="category-header__stat">
-											<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-												<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
-												<path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-											</svg>
+										<div class="category-header__stat category-header__stat--reading-time">
 											<span><?php printf( esc_html__( '%s min total', 'xpiktech' ), esc_html( number_format_i18n( $total_reading_time ) ) ); ?></span>
 										</div>
 									<?php endif; ?>
-									<div class="category-header__stat">
-										<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-											<path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-											<path d="M14 4v4h4m-8 4h4m-4 3h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-										</svg>
+									<div class="category-header__stat category-header__stat--article-count">
 										<span><?php printf( esc_html__( '%s articles', 'xpiktech' ), esc_html( number_format_i18n( count( $series_posts ) ) ) ); ?></span>
 									</div>
 								</div>
