@@ -9,9 +9,11 @@
  */
 
 $tags = get_the_tags();
+$table_contents = get_table_contents();
+$post_body_classes = !$table_contents ? ' article__body--full-width' : '';
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class('article'); ?>>
   <?php if (false): ?>
     <header class="entry-header">
       <?php
@@ -65,19 +67,110 @@ $tags = get_the_tags();
         <?php if ($tags): ?>
           <ul class="tags-list article-header__tags-list">
             <?php foreach ($tags as $tag): ?>
-              <li class="tag">
-                <?php echo $tag->name ?>
+              <li class="tag tag--article-header">
+                <?php
+                  $tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
+
+                  if (is_svg_by_attachment_id($tag_icon_id)) {
+                    echo get_svg_inline_by_id($tag_icon_id);
+                  } else {
+                    echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'advantage-block__icon']);
+                  }
+                ?>
+
+                <span><?php echo $tag->name; ?></span>
               </li>
             <?php endforeach ?>
           </ul>
         <?php endif ?>
 
-        <h1 class="article-header__title">
-          <?php the_post_thumbnail_caption(); ?>
-        </h1>
+        <?php
+          $thumb_id    = get_post_thumbnail_id();          
+          // $description = get_post_field( 'post_content', $thumb_id );
+          // echo $description;
+        ?>
 
-        <div class="article-header__company-info">
-          <?php echo do_shortcode('[read_meter]') ?>
+        <?php if ($thumb_id): ?>
+          <h1 class="article-header__title">
+            <?php echo get_post_field( 'post_content', $thumb_id ) ?>
+          </h1>
+        <?php endif ?>
+
+        <?php
+          $categories = get_the_category();
+          $series_position = xpiktech_get_post_series_position();
+        ?>
+
+        <div class="article-series-block article-header__series">
+          <div class="article-series-block__title">Article Series</div>
+
+          <?php if ( ! empty( $categories ) ): ?>
+            <h3 class="article-series-block__category-name">
+              <?php echo esc_html( $categories[0]->name ); ?>
+            </h3>
+          <?php endif ?>
+
+          <?php if ( $series_position ) : ?>
+            <span class="article-series-block__number"><?php echo esc_html( $series_position['position'] . ' / ' . $series_position['total'] ); ?></span>
+          <?php endif; ?>
+          
+          <div class="progress-lines article-series-block__progress-lines">
+            <?php for ($i = 1; $i <= $series_position['total']; $i++): ?>
+              <div class="progress-lines__item<?php echo ($i === $series_position['position'] ? ' progress-lines__item--current' : '') . ($i < $series_position['position'] ? ' progress-lines__item--prev' : '') ?>"></div>
+            <?php endfor; ?>
+          </div>
+        </div>
+
+        <div class="author-info article-header__author-info">
+          <div class="author-info__avatars">
+            <div class="author-info__avatar">
+              <?php if ( has_real_gravatar( get_the_author_meta('user_email') ) ): ?>
+                <?php echo get_avatar( get_the_author_meta('user_email'), 52 ); ?>
+              <?php else: ?>
+                <span class="author-info__initials">
+                  <?php echo esc_html( xpiktech_get_initials( get_the_author_meta( 'display_name' ) ) ); ?>
+                </span>
+              <?php endif; ?>
+            </div>
+
+            <?php $additional_author_id = get_field('additional_author'); ?>
+
+            <?php if ($additional_author_id): ?>
+              <div class="author-info__avatar">
+                <?php if ( has_real_gravatar( $additional_author_id ) ): ?>
+                  <?php echo get_avatar( $additional_author_id, 52 ); ?>
+                <?php else: ?>
+                  <span class="author-info__initials">
+                    <?php
+                      $additional_author = get_userdata( $additional_author_id );
+                      echo esc_html( xpiktech_get_initials( $additional_author ? $additional_author->display_name : '' ) );
+                    ?>
+                  </span>
+                <?php endif; ?>
+              </div>
+            <?php endif; ?>
+          </div>
+
+          <div class="author-info__name">
+            <?php the_author_meta('display_name') ?>
+
+            <?php if ($additional_author_id): ?>
+              <?php
+                $additional_author = get_userdata( $additional_author_id );
+                if ($additional_author) {
+                  echo ' & ' . esc_html( $additional_author->display_name );
+                }
+              ?>
+            <?php endif; ?>
+          </div>
+
+          <div class="author-info__date-and-meter">
+            <?php the_date( 'M d, Y', '<span class="author-info__date">', '</span>' ); ?>
+
+            <span class="author-info__read-meter">
+              <?php echo do_shortcode('[read_meter]') ?> read
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -85,22 +178,109 @@ $tags = get_the_tags();
 
 	<div class="entry-content article__main-wrapper">
     <div class="container">
+      <div class="article__body<?php echo esc_attr($post_body_classes); ?>">
+        <?php echo $table_contents; ?>
+        <div class="article__content-wrapper">
       
+        <div class="article__content">
+        <?php
+        the_content(
+          sprintf(
+            wp_kses(
+              /* translators: %s: Name of current post. Only visible to screen readers */
+              __('Continue reading<span class="screen-reader-text"> "%s"</span>', 'xpiktech'),
+              array(
+                'span' => array(
+                  'class' => array(),
+                ),
+              )
+            ),
+            wp_kses_post(get_the_title())
+          )
+        );
+        ?>
+        </div>
+
+      <?php if ($tags): ?>
+        <ul class="tags-list article__tags-list">
+          <?php foreach ($tags as $tag): ?>
+            <li class="tag">
+              <?php echo $tag->name ?>
+            </li>
+          <?php endforeach ?>
+        </ul>
+      <?php endif ?>
+      
+      <?php echo do_shortcode('[share_buttons]'); ?>
+
+      <div class="author-info-block article__author-info-block">
+        <div class="author-info author-info--extended author-info-block__author-info">
+          <div class="author-info__avatar">
+            <?php if ( has_real_gravatar( get_the_author_meta('user_email') ) ): ?>
+              <?php echo get_avatar( get_the_author_meta('user_email'), 64 ); ?>
+            <?php else: ?>
+              <span class="author-info__initials">
+                <?php echo esc_html( xpiktech_get_initials( get_the_author_meta( 'display_name' ) ) ); ?>
+              </span>
+            <?php endif; ?>
+          </div>
+
+          <div class="author-info__label">
+            <?php echo __('Written by') ?>
+          </div>
+
+          <div class="author-info__name">
+            <?php the_author_meta('display_name') ?>
+          </div>
+
+          <div class="author-info__description">
+            <?php the_author_meta('user_description') ?>
+          </div>
+        </div>
+      </div>
+      
+      <div class="post-navigation-blocks article__post-navigation-blocks">
+        <?php
+        $next_post = get_next_post();
+        $prev_post = get_previous_post();
+        ?>
+
+        <?php if( ! empty( $prev_post ) ): ?>
+          <a href="<?php echo get_permalink( $prev_post ); ?>" class="post-navigation-block post-navigation-block--prev">
+            <?php if (has_post_thumbnail($prev_post)): ?>
+              <?php echo get_the_post_thumbnail( $prev_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
+            <?php endif ?>
+            <div class="post-navigation-block__label">PREVIOUS ARTICLE</div>
+            <h3 class="post-navigation-block__title">
+              <?php echo esc_html( $prev_post->post_title ); ?>
+            </h3>
+          </a>
+        <?php endif; ?>
+
+        <?php if( ! empty( $next_post ) ): ?>
+          <a href="<?php echo get_permalink( $next_post ); ?>" class="post-navigation-block post-navigation-block--next">
+            <div class="post-navigation-block__label">NEXT ARTICLE</div>
+            <h3 class="post-navigation-block__title">
+              <?php echo esc_html( $next_post->post_title ); ?>
+            </h3>
+            <?php if (has_post_thumbnail($next_post)): ?>
+              <?php echo get_the_post_thumbnail( $next_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
+            <?php endif ?>
+          </a>
+        <?php endif; ?>
+      </div>
+      
+      <div class="article__subscribe-form">
+        <?php
+        echo do_shortcode('[mailpoet_form id="1"]');
+        ?>
+      </div>
+
       <?php
-      the_content(
-        sprintf(
-          wp_kses(
-            /* translators: %s: Name of current post. Only visible to screen readers */
-            __('Continue reading<span class="screen-reader-text"> "%s"</span>', 'xpiktech'),
-            array(
-              'span' => array(
-                'class' => array(),
-              ),
-            )
-          ),
-          wp_kses_post(get_the_title())
-        )
-      );
+			// If comments are open or we have at least one comment, load up the comment template.
+			if ( comments_open() || get_comments_number() ) :
+				comments_template();
+			endif;
 
       wp_link_pages(
         array(
@@ -109,10 +289,14 @@ $tags = get_the_tags();
         )
       );
       ?>
+        </div>
+      </div>
     </div>
 	</div><!-- .entry-content -->
 
-	<footer class="entry-footer">
-		<?php //xpiktech_article_footer(); ?>
-	</footer><!-- .entry-footer -->
+  <?php if (false): ?>
+    <footer class="entry-footer">
+      <?php //xpiktech_article_footer(); ?>
+    </footer><!-- .entry-footer -->
+  <?php endif; ?>
 </article><!-- #post-<?php the_ID(); ?> -->

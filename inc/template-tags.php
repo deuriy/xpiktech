@@ -52,6 +52,38 @@ if ( ! function_exists( 'xpiktech_posted_by' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'xpiktech_get_initials' ) ) :
+	/**
+	 * Gets the initials from a user's display name.
+	 *
+	 * @param string $name Display name.
+	 * @return string
+	 */
+	function xpiktech_get_initials( $name ) {
+		$name_parts = preg_split( '/\s+/u', trim( $name ), -1, PREG_SPLIT_NO_EMPTY );
+
+		if ( empty( $name_parts ) ) {
+			return '';
+		}
+
+		$indexes = count( $name_parts ) > 1
+			? array( 0, count( $name_parts ) - 1 )
+			: array( 0 );
+		$initials = '';
+
+		foreach ( $indexes as $index ) {
+			$initial = function_exists( 'mb_substr' )
+				? mb_substr( $name_parts[ $index ], 0, 1 )
+				: substr( $name_parts[ $index ], 0, 1 );
+			$initials .= function_exists( 'mb_strtoupper' )
+				? mb_strtoupper( $initial )
+				: strtoupper( $initial );
+		}
+
+		return $initials;
+	}
+endif;
+
 if ( ! function_exists( 'xpiktech_entry_footer' ) ) :
 	/**
 	 * Prints HTML with meta information for the categories, tags and comments.

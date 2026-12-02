@@ -1,0 +1,18 @@
+.share-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  background: #FFF;
+  border: 1px solid #DBE6E3;
+  border-radius: 12px;
+  color: #005E59;
+  @extend .transition;
+
+  &:hover {
+    border-color: #005E59;
+    background: #005E59;
+    color: #fff;
+  }
+}

@@ -34,6 +34,7 @@
   &__img-wrapper {
     border-radius: inherit;
     overflow: hidden;
+    user-select: none;
   }
 
   &__img {
@@ -41,18 +42,41 @@
   }
 
   &__text-wrapper {
+    display: grid;
+    grid-template-rows: repeat(3, auto) 1fr;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "breadcrumbs series" "tags series" "title series" "info info";
     z-index: 1;
     padding: 32px 32px 56px 56px;
   }
 
   &__breadcrumbs {
-    margin-top: 24px;
+    grid-area: breadcrumbs;
+    // margin-top: 24px;
+    margin-top: 20px;
+    margin-bottom: 27px;
+    // margin-bottom: 30px;
+  }
+
+  &__tags-list {
+    grid-area: tags;
+    margin-bottom: 23px;
   }
 
   &__title {
+    grid-area: title;
     max-width: 620px;
     font-size: 52px;
     line-height: 1.12;
     color: #fff;
+  }
+
+  &__series {
+    grid-area: series;
+    align-self: start;
+  }
+
+  &__author-info {
+    margin-top: auto;
   }
 }

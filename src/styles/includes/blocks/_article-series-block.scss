@@ -1,0 +1,37 @@
+.article-series-block {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title title" "category number" "progress progress";
+  column-gap: 16px;
+  width: 300px;
+  max-width: 100%;
+  padding: 14px 15px 20px 18px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
+
+  &__title {
+    grid-area: title;
+    margin-bottom: 2px;
+    color: #616B6B;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  &__category-name {
+    grid-area: category;
+    color: #172424;
+    font-size: 16px;
+  }
+
+  &__number {
+    grid-area: number;
+    color: #005E59;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  &__progress-lines {
+    grid-area: progress;
+    margin-top: 17px;
+  }
+}

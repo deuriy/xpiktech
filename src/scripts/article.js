@@ -1,14 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
   const tableOfContents = document.querySelector('.article__table-contents');
-  console.log('tableOfContents:', tableOfContents);
+
   if (tableOfContents) {
     const tocLinks = tableOfContents.querySelectorAll('.table-contents__link');
     const headings = Array.from(tocLinks).map(link => {
       const targetId = link.getAttribute('href').substring(1);
       return document.getElementById(targetId);
     });
-
-    console.log('headings:', headings);
 
     function updateActiveLink() {
       let activeIndex = -1;
@@ -32,4 +30,12 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', updateActiveLink);
     updateActiveLink();
   }
+
+  document.querySelectorAll('.share-btn--copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(btn.dataset.url);
+      btn.classList.add('is-copied');
+      setTimeout(() => btn.classList.remove('is-copied'), 1500);
+    });
+  });
 });

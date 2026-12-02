@@ -94,6 +94,30 @@
     }
   }
 
+  &--linkedin2 {
+    &::before {
+      mask-image: url("images/icons/linkedin2.svg");
+    }
+  }
+
+  &--x {
+    &::before {
+      mask-image: url("images/icons/x.svg");
+    }
+  }
+
+  &--fb {
+    &::before {
+      mask-image: url("images/icons/fb.svg");
+    }
+  }
+
+  &--staple {
+    &::before {
+      mask-image: url("images/icons/staple.svg");
+    }
+  }
+
   &--telegram {
     &::before {
       mask-image: url("images/icons/telegram.svg");

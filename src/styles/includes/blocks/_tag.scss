@@ -1,0 +1,46 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  background: #FFF;
+  border: 1px solid #DBE6E3;
+  border-radius: 100px;
+  color: #005E59;
+  font-weight: 600;
+  font-size: 14px;
+  @extend .transition;
+
+  &:hover {
+    border-color: #005E59;
+    background: #005E59;
+    color: #fff;
+  }
+
+  &--article-header {
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+    font-size: 13px;
+    color: #fff;
+
+    svg {
+      path {
+        fill: #fff;
+        @extend .transition;
+      }
+    }
+
+    &:first-child,
+    &:hover {
+      border-color: #79CC3D;
+      background: #79CC3D;
+      color: #002926;
+
+      svg path {
+        fill: #003330;
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+.progress-lines {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-rows: 6px;
+  gap: 6px;
+
+  &__item {
+    background: #DBE5E3;
+    border-radius: 3px;
+
+    &--prev {
+      background: #005E59;
+    }
+
+    &--current {
+      background: #79CC3D;
+    }
+  }
+}
