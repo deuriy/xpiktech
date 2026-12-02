@@ -37,4 +37,20 @@
       background: #209E6D;
     }
   }
+
+  &--arrow-rect {
+    gap: 8px;
+    border-width: 1.5px;
+    border-radius: 14px;
+    color: #005E59;
+    font-weight: 500;
+    font-family: var(--outfit-font);
+
+    &::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23005e59' d='M12.752 4v6.5a.75.75 0 1 1-1.5 0V5.813l-6.72 6.718a.751.751 0 1 1-1.062-1.063l6.72-6.718H5.501a.75.75 0 1 1 0-1.5h6.5a.75.75 0 0 1 .75.75'/%3E%3C/svg%3E") center no-repeat;
+    }
+  }
 }
