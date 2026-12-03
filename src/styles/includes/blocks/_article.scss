@@ -9,8 +9,12 @@
     gap: 28px;
     padding: 0 72px 0 39px;
 
+    @media (max-width: 767px) {
+      padding: 0;
+    }
+
     &:not(.article__body--full-width) {
-      @media (min-width: 768px) {
+      @media (min-width: 1024px) {
         grid-template-columns: 300px 1fr;
         align-items: start;
         gap: 27px;
@@ -19,8 +23,10 @@
   }
 
   &__table-contents {
-    position: sticky;
-    top: 150px;
+    @media (min-width: 1024px) {
+      position: sticky;
+      top: 150px;
+    }
   }
 
   &__content-wrapper {
@@ -219,6 +225,10 @@
 
     .mailpoet_form {
       margin-bottom: 24px;
+
+      .mailpoet_form {
+        margin-bottom: 0;
+      }
     }
   }
 

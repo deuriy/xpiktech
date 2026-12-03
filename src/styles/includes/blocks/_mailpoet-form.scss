@@ -9,7 +9,9 @@
     display: grid;
     // grid-template-columns: 240px 1fr 1fr;
     // grid-template-columns: 340px 1fr 1fr;
-    grid-template-columns: 360px 2.1fr 1fr;
+    // grid-template-columns: 360px 2.1fr 0.9fr;
+    grid-template-columns: 2.3fr 2.1fr .9fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas: "icon text-input button" "title text-input button" "text text-input button";
     gap: 12px;
   }
@@ -21,27 +23,37 @@
 
   .mailpoet_form_image {
     grid-area: icon;
-    margin-bottom: 16px;
+    // margin-bottom: 16px;
+    margin-bottom: 4px;
+
+    img {
+      vertical-align: middle;
+    }
   }
 
   .mailpoet-heading {
     grid-area: title;
-    margin-bottom: 8px;
+    // margin-bottom: 8px;
     font-size: 26px;
     line-height: 1.25;
   }
 
   .mailpoet_form_paragraph {
     grid-area: text;
+    font-size: 16px;
+    line-height: 1.5;
   }
 
   div.mailpoet_paragraph {
     margin-bottom: 0;
 
     .mailpoet_text {
+      max-width: 300px;
       height: 56px;
-      padding-right: 18px;
-      padding-left: 18px;
+      margin-right: 0 !important;
+      margin-left: auto !important;
+      padding-right: 18px !important;
+      padding-left: 18px !important;
       border: none;
       outline: none;
       border-radius: 14px;
@@ -49,6 +61,7 @@
     }
     
     &:has(>.mailpoet_text) {
+      z-index: 1;
       grid-area: text-input;
       align-self: center;
     }
@@ -60,10 +73,16 @@
   }
 
   .mailpoet_submit {
-    padding: 18px;
+    padding: 15.5px 18px !important;
+    border-radius: 14px;
     background: #79CC3D;
     color: #003330;
     font-weight: 600;
     font-size: 16px;
+    line-height: 1.3125;
+  }
+
+  .mailpoet_message {
+    grid-area: text-input;
   }
 }
