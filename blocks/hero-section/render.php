@@ -393,7 +393,9 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
                 <?php endif ?>
 
                 <h2 class="featured-article__title">
-                  <?php echo get_the_title($featured_article_id) ?>
+                  <a href="<?php the_permalink($featured_article_id) ?>" class="featured-article__title-link">
+                    <?php echo get_the_title($featured_article_id) ?>
+                  </a>
                 </h2>
                 
                 <div class="date-and-meter date-and-meter--featured-article featured-article__date-and-meter">

@@ -1,0 +1,24 @@
+{
+  "name": "acf/articles-directory",
+  "title": "Articles Directory",
+  "description": "Displays and filters articles from all categories.",
+  "category": "widgets",
+  "icon": "list-view",
+  "keywords": [
+    "articles",
+    "blog",
+    "filters"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "validate": "false"
+  },
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

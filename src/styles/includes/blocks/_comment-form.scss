@@ -25,10 +25,26 @@
     grid-template-columns: repeat(2, auto);
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
 
   &__note {
+    margin: 0;
     font-size: 14px;
     color: #616B6B;
+  }
+
+  .form-submit {
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .comment-form__submit-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .comment-form__submit-wrapper .form-submit {
+    justify-self: start;
   }
 }

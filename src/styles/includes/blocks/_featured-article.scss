@@ -49,6 +49,11 @@
     line-height: 1.25;
   }
 
+  &__title-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
   &__date-and-meter {
     color: rgba(255, 255, 255, .75);
   }
@@ -63,5 +68,14 @@
     content: '';
     z-index: 2;
     background: linear-gradient(180deg, rgba(0, 51, 48, 0) 35%, rgba(0, 51, 48, 0.95) 100%);
+  }
+
+  &:hover {
+    .featured-article__text-wrapper {
+      &::after {
+        background-color: #FFF;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23005E59' d='M12.752 4v6.5a.75.75 0 1 1-1.5 0V5.813l-6.72 6.718a.751.751 0 1 1-1.062-1.063l6.72-6.718H5.501a.75.75 0 1 1 0-1.5h6.5a.75.75 0 0 1 .75.75'/%3E%3C/svg%3E")
+      }
+    }
   }
 }

@@ -182,6 +182,20 @@ function xpiktech_scripts()
 		wp_enqueue_script('comment-reply');
 	}
 
+	if (is_singular() && (comments_open() || get_comments_number())) {
+		xpiktech_enqueue_deferred_script('xpiktech-comments', '/js/comments.js');
+		wp_localize_script(
+			'xpiktech-comments',
+			'xpiktechComments',
+			array(
+				'ajaxUrl'       => admin_url('admin-ajax.php'),
+				'nonce'         => wp_create_nonce('xpiktech_comments'),
+				'commentsLabel' => __('Comments', 'xpiktech'),
+				'loadingLabel'  => __('Loading comments…', 'xpiktech'),
+			)
+		);
+	}
+
 	xpiktech_enqueue_deferred_script('app', '/js/app.js');
 
 	if (is_front_page()) {
@@ -200,6 +214,18 @@ function xpiktech_scripts()
 		xpiktech_enqueue_deferred_script('ai-software-development', '/js/ai-software-development.js');
 	} elseif (is_single()) {
 		wp_enqueue_script('article', get_template_directory_uri() . '/js/article.js');
+	}
+
+	if (is_singular() && has_block('acf/articles-directory')) {
+		xpiktech_enqueue_deferred_script('articles-directory', '/js/articles-directory.js');
+		wp_localize_script(
+			'articles-directory',
+			'xpiktechArticlesDirectory',
+			array(
+				'ajaxUrl' => admin_url('admin-ajax.php'),
+				'nonce'   => wp_create_nonce('xpiktech_articles_directory'),
+			)
+		);
 	}
 }
 add_action('wp_enqueue_scripts', 'xpiktech_scripts');
@@ -325,8 +351,315 @@ function xpiktech_register_blocks()
 	register_block_type(get_template_directory() . '/blocks/more-sales-section');
 	register_block_type(get_template_directory() . '/blocks/related-articles');
 	register_block_type(get_template_directory() . '/blocks/series-cards');
+	register_block_type(get_template_directory() . '/blocks/articles-directory');
 }
 add_action('init', 'xpiktech_register_blocks');
+
+add_action('acf/init', function () {
+	if (! function_exists('acf_add_local_field_group')) {
+		return;
+	}
+
+	acf_add_local_field_group(
+		array(
+			'key'                   => 'group_xpiktech_articles_directory',
+			'title'                 => __('Articles Directory', 'xpiktech'),
+			'fields'                => array(
+				array(
+					'key'           => 'field_xpiktech_articles_directory_title',
+					'label'         => __('Title', 'xpiktech'),
+					'name'          => 'title',
+					'type'          => 'text',
+					'default_value' => 'Latest Articles',
+				),
+			),
+			'location'              => array(
+				array(
+					array(
+						'param'    => 'block',
+						'operator' => '==',
+						'value'    => 'acf/articles-directory',
+					),
+				),
+			),
+			'menu_order'            => 0,
+			'position'              => 'normal',
+			'style'                 => 'default',
+			'label_placement'       => 'top',
+			'instruction_placement' => 'label',
+			'active'                => true,
+		)
+	);
+});
+
+function xpiktech_get_post_comments($post_id, $number = 10, $offset = 0, $exclude = array())
+{
+	return get_comments(
+		array(
+			'post_id'                  => absint($post_id),
+			'status'                   => 'approve',
+			'type'                     => 'comment',
+			'number'                   => absint($number),
+			'offset'                   => absint($offset),
+			'orderby'                  => 'comment_ID',
+			'order'                     => 'ASC',
+			'hierarchical'              => false,
+			'comment__not_in'           => array_map('absint', $exclude),
+			'update_comment_meta_cache' => false,
+		)
+	);
+}
+
+function xpiktech_get_comment_depth($comment)
+{
+	$depth     = 1;
+	$parent_id = absint($comment->comment_parent);
+	$visited   = array();
+
+	while ($parent_id && ! in_array($parent_id, $visited, true)) {
+		$visited[] = $parent_id;
+		$parent    = get_comment($parent_id);
+
+		if (! $parent || (int) $parent->comment_post_ID !== (int) $comment->comment_post_ID) {
+			break;
+		}
+
+		++$depth;
+		$parent_id = absint($parent->comment_parent);
+	}
+
+	return $depth;
+}
+
+function xpiktech_render_comment_card($comment)
+{
+	$author       = get_comment_author($comment);
+	$author_parts = preg_split('/\s+/u', trim($author), -1, PREG_SPLIT_NO_EMPTY);
+	$initials     = '';
+
+	if ($author_parts) {
+		$initials = wp_html_excerpt($author_parts[0], 1);
+		if (isset($author_parts[1])) {
+			$initials .= wp_html_excerpt($author_parts[1], 1);
+		}
+	}
+
+	$depth           = xpiktech_get_comment_depth($comment);
+	$post_author     = (int) get_post_field('post_author', $comment->comment_post_ID);
+	$is_author       = $post_author && $post_author === (int) $comment->user_id;
+	$previous_comment = $GLOBALS['comment'] ?? null;
+	$GLOBALS['comment'] = $comment;
+	?>
+	<article
+		id="comment-<?php echo esc_attr($comment->comment_ID); ?>"
+		class="comment-card"
+		data-comment-id="<?php echo esc_attr($comment->comment_ID); ?>"
+		data-depth="<?php echo esc_attr($depth); ?>"
+		style="--comment-indent: <?php echo esc_attr(min(250, max(0, $depth - 1) * 50)); ?>px"
+	>
+		<div class="comment-card__avatar" aria-hidden="true"><?php echo esc_html($initials); ?></div>
+		<div id="div-comment-<?php echo esc_attr($comment->comment_ID); ?>" class="comment-card__body">
+			<header class="comment-card__header">
+				<cite class="comment-card__author"><?php echo esc_html($author); ?></cite>
+				<?php if ($is_author) : ?>
+					<span class="comment-card__badge"><?php esc_html_e('Author', 'xpiktech'); ?></span>
+				<?php endif; ?>
+				<time class="comment-card__date" datetime="<?php echo esc_attr(get_comment_time('c', true, false, $comment)); ?>">
+					<?php echo esc_html(get_comment_date('M j, Y', $comment)); ?>
+				</time>
+			</header>
+			<div class="comment-card__content"><?php comment_text($comment); ?></div>
+			<?php if (comments_open($comment->comment_post_ID) && get_option('thread_comments')) : ?>
+				<?php
+				$reply_link = get_comment_reply_link(
+					array(
+						'add_below'  => 'div-comment',
+						'respond_id' => 'respond',
+						'reply_text' => esc_html__('Reply', 'xpiktech'),
+						'depth'      => $depth,
+						'max_depth'  => max(1, (int) get_option('thread_comments_depth')),
+						'before'     => '<div class="comment-card__actions"><svg aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M6.5 4 2.5 8l4 4M3 8h6a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+						'after'      => '</div>',
+					),
+					$comment,
+					get_post($comment->comment_post_ID)
+				);
+
+				if ($reply_link) {
+					echo $reply_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+				?>
+			<?php endif; ?>
+		</div>
+	</article>
+	<?php
+	$GLOBALS['comment'] = $previous_comment;
+}
+
+function xpiktech_ajax_load_comments()
+{
+	if (! check_ajax_referer('xpiktech_comments', 'nonce', false)) {
+		wp_send_json_error(array('message' => __('Your session has expired. Please refresh the page.', 'xpiktech')), 403);
+	}
+
+	$post_id = isset($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
+	$offset  = isset($_POST['offset']) ? absint(wp_unslash($_POST['offset'])) : 0;
+	$post    = get_post($post_id);
+
+	if (
+		! $post ||
+		! is_post_publicly_viewable($post) && ! current_user_can('read_post', $post_id) ||
+		post_password_required($post)
+	) {
+		wp_send_json_error(array('message' => __('Comments could not be loaded.', 'xpiktech')), 404);
+	}
+
+	$exclude = array();
+	if (isset($_POST['exclude']) && is_string($_POST['exclude'])) {
+		$exclude = array_filter(array_map('absint', explode(',', sanitize_text_field(wp_unslash($_POST['exclude'])))));
+	}
+
+	$total = (int) get_comments(
+		array(
+			'post_id'         => $post_id,
+			'status'          => 'approve',
+			'type'            => 'comment',
+			'count'           => true,
+			'comment__not_in' => $exclude,
+		)
+	);
+	$comments = xpiktech_get_post_comments($post_id, 10, $offset, $exclude);
+
+	ob_start();
+	foreach ($comments as $comment) {
+		xpiktech_render_comment_card($comment);
+	}
+	$html = ob_get_clean();
+
+	wp_send_json_success(
+		array(
+			'html'    => $html,
+			'offset'  => $offset + count($comments),
+			'hasMore' => $offset + count($comments) < $total,
+		)
+	);
+}
+add_action('wp_ajax_xpiktech_load_comments', 'xpiktech_ajax_load_comments');
+add_action('wp_ajax_nopriv_xpiktech_load_comments', 'xpiktech_ajax_load_comments');
+
+function xpiktech_ajax_post_comment()
+{
+	if (! check_ajax_referer('xpiktech_comments', 'nonce', false)) {
+		wp_send_json_error(array('message' => __('Your session has expired. Please refresh the page.', 'xpiktech')), 403);
+	}
+
+	$comment = wp_handle_comment_submission(wp_unslash($_POST));
+
+	if (is_wp_error($comment)) {
+		$error_data   = $comment->get_error_data();
+		$status_code  = is_numeric($error_data) ? (int) $error_data : 400;
+		$status_code  = $status_code >= 400 && $status_code <= 599 ? $status_code : 400;
+
+		wp_send_json_error(
+			array('message' => wp_strip_all_tags($comment->get_error_message())),
+			$status_code
+		);
+	}
+
+	$approved = '1' === (string) $comment->comment_approved;
+	ob_start();
+	if ($approved) {
+		xpiktech_render_comment_card($comment);
+	}
+	$html = ob_get_clean();
+
+	$comment_count = (int) get_comments(
+		array(
+			'post_id' => (int) $comment->comment_post_ID,
+			'status'  => 'approve',
+			'type'    => 'comment',
+			'count'   => true,
+		)
+	);
+
+	wp_send_json_success(
+		array(
+			'html'      => $html,
+			'commentId' => (int) $comment->comment_ID,
+			'approved'  => $approved,
+			'message'   => $approved
+				? __('Your comment has been posted.', 'xpiktech')
+				: __('Your comment is awaiting moderation.', 'xpiktech'),
+			'count'      => $comment_count,
+			'countLabel' => number_format_i18n($comment_count),
+		)
+	);
+}
+add_action('wp_ajax_xpiktech_post_comment', 'xpiktech_ajax_post_comment');
+add_action('wp_ajax_nopriv_xpiktech_post_comment', 'xpiktech_ajax_post_comment');
+
+function xpiktech_render_articles_directory_posts($query)
+{
+	while ($query->have_posts()) {
+		$query->the_post();
+		get_template_part('template-parts/loop', get_post_type());
+	}
+
+	wp_reset_postdata();
+}
+
+function xpiktech_articles_directory_ajax()
+{
+	check_ajax_referer('xpiktech_articles_directory', 'nonce');
+
+	$tag_id   = isset($_POST['tag_id']) ? absint(wp_unslash($_POST['tag_id'])) : 0;
+	$page     = isset($_POST['page']) ? max(1, absint(wp_unslash($_POST['page']))) : 1;
+	$per_page = isset($_POST['per_page']) ? absint(wp_unslash($_POST['per_page'])) : 0;
+
+	if (! in_array($per_page, array(4, 6), true)) {
+		wp_send_json_error(array('message' => __('Invalid page size.', 'xpiktech')), 400);
+	}
+
+	if ($tag_id) {
+		$tag = get_term($tag_id, 'post_tag');
+		if (! ($tag instanceof WP_Term)) {
+			wp_send_json_error(array('message' => __('Invalid article topic.', 'xpiktech')), 400);
+		}
+	}
+
+	$query_args = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => $per_page,
+		'paged'               => $page,
+		'ignore_sticky_posts' => true,
+		'orderby'             => array(
+			'date' => 'DESC',
+			'ID'   => 'DESC',
+		),
+	);
+
+	if ($tag_id) {
+		$query_args['tag_id'] = $tag_id;
+	}
+
+	$articles_query = new WP_Query($query_args);
+	ob_start();
+	xpiktech_render_articles_directory_posts($articles_query);
+	$articles_html = ob_get_clean();
+
+	wp_send_json_success(
+		array(
+			'html'       => $articles_html,
+			'total'      => (int) $articles_query->found_posts,
+			'page'       => $page,
+			'maxPages'   => max(1, (int) $articles_query->max_num_pages),
+			'perPage'    => $per_page,
+		)
+	);
+}
+add_action('wp_ajax_xpiktech_articles_directory', 'xpiktech_articles_directory_ajax');
+add_action('wp_ajax_nopriv_xpiktech_articles_directory', 'xpiktech_articles_directory_ajax');
 
 add_filter('wpcf7_autop_or_not', '__return_false');
 

@@ -2,87 +2,75 @@
 /**
  * The template for displaying comments
  *
- * This is the template that displays the area of the page that contains both the current comments
- * and the comment form.
- *
- * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
- *
  * @package xpiktech
  */
 
-/*
- * If the current post is protected by a password and
- * the visitor has not yet entered the password we will
- * return early without loading the comments.
- */
 if ( post_password_required() ) {
 	return;
 }
+
+$post_id = get_the_ID();
+$per_page = 10;
+$comment_count = (int) get_comments(
+	array(
+		'post_id' => $post_id,
+		'status'  => 'approve',
+		'type'    => 'comment',
+		'count'   => true,
+	)
+);
+$comments = xpiktech_get_post_comments( $post_id, $per_page );
 ?>
 
-<div id="comments" class="comments-area">
-
-	<?php
-	// You can start editing here -- including this comment!
-	if ( have_comments() ) :
-		?>
-		<h2 class="comments-title">
-			<?php
-			// $xpiktech_comment_count = get_comments_number();
-			// if ( '1' === $xpiktech_comment_count ) {
-			// 	printf(
-			// 		/* translators: 1: title. */
-			// 		esc_html__( 'One thought on &ldquo;%1$s&rdquo;', 'xpiktech' ),
-			// 		'<span>' . wp_kses_post( get_the_title() ) . '</span>'
-			// 	);
-			// } else {
-			// 	printf( 
-			// 		/* translators: 1: comment count number, 2: title. */
-			// 		esc_html( _nx( '%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $xpiktech_comment_count, 'comments title', 'xpiktech' ) ),
-			// 		number_format_i18n( $xpiktech_comment_count ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			// 		'<span>' . wp_kses_post( get_the_title() ) . '</span>'
-			// 	);
-			// }
-			?>
-		</h2><!-- .comments-title -->
-
+<section id="comments" class="comments-area">
+	<h2 class="comments-title">
 		<?php
-			$xpiktech_comment_count = get_comments_number();
+		printf(
+			/* translators: %s: Number of comments. */
+			esc_html__( 'Comments (%s)', 'xpiktech' ),
+			esc_html( number_format_i18n( $comment_count ) )
+		);
+		?>
+	</h2>
 
-			comment_form(array(
-				'comment_field' => '<p class="comment-form-comment"> <textarea id="comment" name="comment" class="comment-form__textarea" placeholder="' . _x( 'Share your thoughts or ask the author a question…', 'noun' ) . '" cols="45" rows="8" aria-required="true" required></textarea></p>',
-				// 'title_reply' => __( 'Comments' ) . $xpiktech_comment_count > 0 ? ' (' . $xpiktech_comment_count . ')' : '',
-				'title_reply' => '',
-				'logged_in_as' => '',
+	<?php if ( comments_open( $post_id ) ) : ?>
+		<?php
+		comment_form(
+			array(
+				'comment_field' => '<p class="comment-form-comment"><textarea id="comment" name="comment" class="comment-form__textarea" placeholder="' . esc_attr_x( 'Share your thoughts or ask the author a question…', 'comment form placeholder', 'xpiktech' ) . '" cols="45" rows="8" aria-required="true" required></textarea></p>',
+				'title_reply'   => '',
+				'logged_in_as'  => '',
+				'label_submit'  => __( 'Post comment', 'xpiktech' ),
 				'submit_button' => '<input name="%1$s" type="submit" id="%2$s" class="%3$s btn-darkgreen btn-darkgreen--comment-form" value="%4$s" />',
-				'submit_field' => '<div class="comment-form__submit-wrapper"><p class="comment-form__note">Comments are reviewed before they appear.</p><p class="form-submit">%1$s %2$s</p></div>',
-			));
-
-			the_comments_navigation();
+				'submit_field'  => '<div class="comment-form__submit-wrapper"><p class="comment-form__note">' . esc_html__( 'Comments are reviewed before they appear.', 'xpiktech' ) . '</p><p class="form-submit">%1$s %2$s</p></div>',
+			)
+		);
 		?>
+	<?php endif; ?>
 
-		<ul class="comment-list">
-			<?php
-			wp_list_comments(
-				array(
-					'style'      => 'ul',
-					'short_ping' => true,
-				)
-			);
-			?>
-		</ul><!-- .comment-list -->
+	<div class="comments-feedback" role="status" aria-live="polite" hidden></div>
 
+	<div
+		id="comment-list"
+		class="comment-list"
+		data-post-id="<?php echo esc_attr( $post_id ); ?>"
+		data-offset="<?php echo esc_attr( count( $comments ) ); ?>"
+		data-total="<?php echo esc_attr( $comment_count ); ?>"
+	>
 		<?php
-		the_comments_navigation();
+		foreach ( $comments as $comment ) {
+			xpiktech_render_comment_card( $comment );
+		}
+		?>
+	</div>
 
-		// If comments are closed and there are comments, let's leave a little note, shall we?
-		if ( ! comments_open() ) :
-			?>
-			<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'xpiktech' ); ?></p>
-			<?php
-		endif;
+	<?php if ( $comment_count > count( $comments ) ) : ?>
+		<button class="comments-load-more" type="button" data-comments-load-more>
+			<?php esc_html_e( 'Load more comments', 'xpiktech' ); ?>
+		</button>
+	<?php endif; ?>
 
-	endif; // Check for have_comments().
-	?>
-
-</div><!-- #comments -->
+	<?php if ( ! comments_open( $post_id ) && $comment_count ) : ?>
+		<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'xpiktech' ); ?></p>
+	<?php endif; ?>
+</section>
