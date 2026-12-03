@@ -187,6 +187,7 @@
     }
 
     &__icon-wrapper {
+      flex-shrink: 0;
       flex-basis: 60px;
       width: 60px;
       height: 60px;

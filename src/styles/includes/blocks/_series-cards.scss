@@ -2,6 +2,10 @@
   padding: 48px 0 64px;
   background: #f4f5f4;
 
+  @media (max-width: 767px) {
+    background: #fff;
+  }
+
   &__header {
     display: flex;
     align-items: center;
@@ -43,7 +47,7 @@
       align-items: flex-start;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 24px;
+      // margin-bottom: 24px;
     }
 
     &__title {

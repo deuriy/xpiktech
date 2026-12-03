@@ -2,6 +2,10 @@
   padding: 85px 0 80px;
   background: #fff;
 
+  @media (max-width: 767px) {
+    padding: 65px 0;
+  }
+
   &__header {
     display: grid;
     grid-template-columns: repeat(2, auto);
@@ -10,6 +14,16 @@
     gap: 16px;
     margin-bottom: 59px;
     padding: 0 69px 0 71px;
+
+    @media (max-width: 1023px) {
+      padding: 0;
+    }
+
+    @media (max-width: 767px) {
+      grid-template-columns: 100%;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
   }
 
   &__title {
@@ -17,6 +31,11 @@
     font-size: 40px;
     line-height: 1.3;
     color: #172424;
+
+    @media (max-width: 767px) {
+      font-size: 28px;
+      line-height: 1.3214285714;
+    }
 
     .green-highlighted {
       margin-left: 6px;
@@ -27,12 +46,25 @@
     display: grid;
     grid-template-columns: 1fr 420px;
     gap: 40px;
+
+    @media (max-width: 1199px) {
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+    }
+
+    @media (max-width: 1023px) {
+      grid-template-columns: 100%;
+    }
   }
 
   &__cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 20px;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 100%;
+    }
   }
 
   &__series-cards {

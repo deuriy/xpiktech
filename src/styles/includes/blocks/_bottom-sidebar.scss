@@ -1,6 +1,10 @@
 .bottom-sidebar {
   padding: 62px 0 96px;
 
+  @media (max-width: 767px) {
+    padding: 20px 0 0;
+  }
+
   .banner-section {
     &::before {
       display: none;

@@ -289,6 +289,10 @@
   &--article-series {
     padding: 24px 0 17px;
 
+    @media (max-width: 767px) {
+      padding: 20px 0 40px;
+    }
+
     .hero-section__container {
       grid-template-columns: 100%;
     }
