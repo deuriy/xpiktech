@@ -129,9 +129,9 @@ foreach ($series_categories as $item) {
 	);
 }
 
-$class_name = 'articles-directory';
+$class_name = '';
 if (! empty($block['className'])) {
-	$class_name .= ' ' . $block['className'];
+	$class_name = ' ' . $block['className'];
 }
 
 $anchor = ! empty($block['anchor']) ? $block['anchor'] : '';
@@ -140,14 +140,14 @@ $heading_id = ! empty($block['id'])
 	: 'articles-directory-title-' . wp_unique_id();
 ?>
 
-<section<?php echo $anchor ? ' id="' . esc_attr($anchor) . '"' : ''; ?> class="<?php echo esc_attr($class_name); ?>" aria-labelledby="<?php echo esc_attr($heading_id); ?>" data-articles-directory data-total="<?php echo esc_attr((int) $articles_query->found_posts); ?>" data-max-pages="<?php echo esc_attr(max(1, (int) $articles_query->max_num_pages)); ?>" data-per-page="6">
+<section<?php echo $anchor ? ' id="' . esc_attr($anchor) . '"' : ''; ?> class="article-cards-section article-cards-section--with-filter<?php echo esc_attr($class_name); ?>" aria-labelledby="<?php echo esc_attr($heading_id); ?>" data-articles-directory data-total="<?php echo esc_attr((int) $articles_query->found_posts); ?>" data-max-pages="<?php echo esc_attr(max(1, (int) $articles_query->max_num_pages)); ?>" data-per-page="6">
 	<div class="container">
-		<header class="articles-directory__header">
-			<h2 class="articles-directory__title" id="<?php echo esc_attr($heading_id); ?>">
+		<div class="article-cards-section__header">
+			<h2 class="article-cards-section__title" id="<?php echo esc_attr($heading_id); ?>">
 				<?php if ($title_parts) : ?>
 					<?php echo esc_html(implode(' ', $title_parts)); ?>
 				<?php endif; ?>
-				<span class="articles-directory__title-highlight"><?php echo esc_html($highlighted_title); ?></span>
+				<span class="green-highlighted"><?php echo esc_html($highlighted_title); ?></span>
 			</h2>
 
 			<div class="articles-directory__filters" role="group" aria-label="<?php esc_attr_e('Filter articles by topic', 'xpiktech'); ?>">
@@ -163,7 +163,7 @@ $heading_id = ! empty($block['id'])
 				<?php endforeach; ?>
 			</div>
 
-			<div class="articles-directory__count" aria-live="polite">
+			<div class="article-cards-section__count articles-directory__count" aria-live="polite">
 				<?php
 				printf(
 					/* translators: %s: Number of articles. */
@@ -172,11 +172,11 @@ $heading_id = ! empty($block['id'])
 				);
 				?>
 			</div>
-		</header>
+		</div>
 
-		<div class="articles-directory__main">
+		<div class="article-cards-section__main">
 			<div class="articles-directory__results" aria-busy="false">
-				<div class="articles-directory__cards">
+				<div class="article-cards-section__cards">
 					<?php xpiktech_render_articles_directory_posts($articles_query); ?>
 				</div>
 				<p class="articles-directory__status" role="status" aria-live="polite"></p>
@@ -191,7 +191,7 @@ $heading_id = ! empty($block['id'])
 				</nav>
 			</div>
 
-			<aside class="other-series-cards articles-directory__series" aria-labelledby="<?php echo esc_attr($heading_id); ?>-series">
+			<aside class="other-series-cards article-cards-section__series-cards" aria-labelledby="<?php echo esc_attr($heading_id); ?>-series">
 				<div class="other-series-cards__header">
 					<h2 class="other-series-cards__title" id="<?php echo esc_attr($heading_id); ?>-series">
 						<?php esc_html_e('Article Series', 'xpiktech'); ?>

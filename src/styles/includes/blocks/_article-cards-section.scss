@@ -70,4 +70,19 @@
   &__series-cards {
     margin-top: 3px;
   }
+
+  &--with-filter {
+    .article-cards-section__header {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "title title" "filters count";
+    }
+
+    .article-cards-section__title {
+      grid-area: title;
+    }
+
+    .articles-directory__filters {
+      grid-area: filters;
+    }
+  }
 }

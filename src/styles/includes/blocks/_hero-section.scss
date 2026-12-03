@@ -303,10 +303,18 @@
       padding: 25px 0 24px;
     }
 
+    @media (max-width: 767px) {
+      padding: 0 0 20px;
+    }
+
     .hero-section__container {
       @media (min-width: 1200px) {
         grid-template-columns: 0.96fr 1fr;
         gap: 27px;
+      }
+
+      @media (max-width: 1023px) {
+        max-width: 630px;
       }
     }
 

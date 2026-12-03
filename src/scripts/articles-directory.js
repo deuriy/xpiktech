@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('[data-articles-directory]').forEach((directory) => {
     const results = directory.querySelector('.articles-directory__results');
-    const cards = directory.querySelector('.articles-directory__cards');
+    const cards = directory.querySelector('.article-cards-section__cards');
     const filters = Array.from(directory.querySelectorAll('.articles-directory__filter'));
     const count = directory.querySelector('.articles-directory__count');
     const status = directory.querySelector('.articles-directory__status');
