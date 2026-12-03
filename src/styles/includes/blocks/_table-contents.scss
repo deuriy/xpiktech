@@ -31,7 +31,7 @@
     // padding-left: 13px;
     color: #616B6B;
     text-decoration: none;
-    // @extend .transition;
+    @extend .transition;
 
     &::before {
       content: '';
@@ -39,6 +39,13 @@
       height: 40px;
       border-radius: 2px;
       @extend .transition;
+    }
+
+    &:hover {
+      &:not(.table-contents__link--active) {
+        background: #E3F5EB;
+        color: #005E59;
+      }
     }
 
     &--active {

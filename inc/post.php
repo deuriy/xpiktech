@@ -175,3 +175,20 @@ function share_buttons_block() {
     return ob_get_clean();
 }
 add_shortcode( 'share_buttons', 'share_buttons_block' );
+
+// add_filter('do_shortcode_tag', function ($output, $tag) {
+
+//     if ($tag !== 'mailpoet_form') {
+//         return $output;
+//     }
+
+//     // Remove inline styles from HTML elements.
+//     $output = preg_replace(
+//         '/\sstyle=(["\']).*?\1/is',
+//         '',
+//         $output
+//     );
+
+//     return $output;
+
+// }, 10, 2);
