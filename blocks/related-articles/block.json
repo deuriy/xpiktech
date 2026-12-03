@@ -1,0 +1,24 @@
+{
+  "name": "acf/related-articles",
+  "title": "Related Articles",
+  "description": "Shows articles related to the current post.",
+  "category": "widgets",
+  "icon": "admin-post",
+  "keywords": [
+    "related",
+    "articles",
+    "posts"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "validate": "false"
+  },
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}
