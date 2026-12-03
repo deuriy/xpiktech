@@ -35,7 +35,7 @@ $tags = get_the_tags();
 		</div>
 
 		<h2 class="article-card__title grad-text">
-			<a href="<?php echo esc_url( get_permalink() ); ?>" class="article-card__title-link">
+			<a href="<?php echo esc_url( get_permalink() ); ?>" class="article-card__title-link" rel="bookmark">
 				<?php the_title(); ?>
 			</a>
 		</h2>

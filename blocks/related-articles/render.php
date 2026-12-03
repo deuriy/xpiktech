@@ -149,7 +149,7 @@ $heading_id = ! empty( $block['id'] )
 							</time>
 							<?php if ( $read_time ) : ?>
 								<span aria-hidden="true">&middot;</span>
-								<span><?php echo $read_time; ?> <?php esc_html_e( 'min read', 'xpiktech' ); ?></span>
+								<span><?php echo $read_time; ?> <?php esc_html_e( 'read', 'xpiktech' ); ?></span>
 							<?php endif; ?>
 						</div>
 
