@@ -63,4 +63,20 @@
       color: #79CC3D;
     }
   }
+
+  &--article-series {
+    .breadcrumbs__item {
+      font-size: 14px;
+      line-height: 1.2857142857;
+
+      &:not(:last-child)::after {
+        opacity: 1;
+      }
+    }
+
+    .breadcrumbs__link,
+    .breadcrumbs__text {
+      opacity: 1;
+    }
+  }
 }

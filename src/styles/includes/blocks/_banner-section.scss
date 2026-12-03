@@ -37,4 +37,10 @@
       display: none;
     }
   }
+
+  &--no-white-stripe {
+    &::before {
+      display: none;
+    }
+  }
 }

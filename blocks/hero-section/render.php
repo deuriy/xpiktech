@@ -120,7 +120,7 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
           <div class="hero-block hero-block--<?php echo esc_attr($block_style); ?> hero-block-wrapper__block">
             <?php if ($hero_block['title'] || $hero_block['text']): ?>
               <div class="hero-block__text-wrapper">
-                <?php if ($block_style === 'services-page' || $block_style === 'solutions-page'  || $block_style === 'smart-ai-catalog'): ?>
+                <?php if ($block_style === 'services-page' || $block_style === 'solutions-page'  || $block_style === 'smart-ai-catalog' || $block_style === 'article-series'): ?>
                   <nav class="breadcrumbs breadcrumbs--<?php echo $block_style ?> breadcrumbs--hero-block hero-block__breadcrumbs" aria-label="breadcrumb">
                     <ul class="breadcrumbs__list">
                       <li class="breadcrumbs__item">
@@ -139,6 +139,28 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
                       </li>
                     </ul>
                   </nav>
+                <?php endif; ?>
+
+                <?php if ($block_style === 'article-series'): ?>
+                  <?php
+                  $excluded_category_ids = array(absint(get_option('default_category')));
+
+                  foreach (array('uncategorized', 'uncategories') as $excluded_slug) {
+                    $excluded_category = get_category_by_slug($excluded_slug);
+
+                    if ($excluded_category instanceof WP_Term) {
+                      $excluded_category_ids[] = (int) $excluded_category->term_id;
+                    }
+                  }
+
+                  $series_categories = get_categories(array(
+                    'hide_empty' => true,
+                    'exclude' => array_unique($excluded_category_ids),
+                  ));
+                  ?>
+                  <div class="hero-block__series-count">
+                    <?php echo esc_html(number_format_i18n(count($series_categories))); ?> article series
+                  </div>
                 <?php endif; ?>
 
                 <?php if ($hero_block['title']): ?>
@@ -183,13 +205,15 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
             $button_classes = $block_style === 'solutions-page' ? 'btn-mintgreen btn-mintgreen--radius-16 btn-mintgreen--padding-10 hero-slider-block__btn' : 'btn-darkgreen btn-darkgreen--radius-16 btn-darkgreen--padding-10 hero-slider-block__btn';
           ?>
 
-          <div class="buttons-list hero-block-wrapper__buttons-list">
-            <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>
-              <span class="ico ico--arrow-right2"></span>
-            </a>
-            <!-- <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Request a Free Demo</a> -->
-            <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Book Demo</a>
-          </div>
+          <?php if ($block_style !== 'article-series'): ?>
+            <div class="buttons-list hero-block-wrapper__buttons-list">
+              <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>
+                <span class="ico ico--arrow-right2"></span>
+              </a>
+              <!-- <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Request a Free Demo</a> -->
+              <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Book Demo</a>
+            </div>
+          <?php endif ?>
         </div>
 
         <?php if ($block_style === 'services-page'): ?>
@@ -310,7 +334,7 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
         <?php endif; ?>
       <?php endif; ?>
       
-      <?php if ($block_style !== 'services-page' && $block_style !== 'solutions-page' && $block_style !== 'ai-software-development' && $block_style !== 'smart-ai-catalog'): ?>
+      <?php if ($block_style !== 'services-page' && $block_style !== 'solutions-page' && $block_style !== 'ai-software-development' && $block_style !== 'smart-ai-catalog' && $block_style !== 'article-series'): ?>
         <?php if ($text_block['title'] || $text_block['text']): ?>
           <div class="text-block hero-section__text-block">
             <?php if ($text_block['title']) : ?>

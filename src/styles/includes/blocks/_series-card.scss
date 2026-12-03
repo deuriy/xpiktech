@@ -108,10 +108,50 @@
   }
 
   &__description {
+    // display: -webkit-box;
+    // overflow: hidden;
+    margin-bottom: 14px;
+    font-size: 16px;
     line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    // -webkit-box-orient: vertical;
+    // // -webkit-line-clamp: 3;
+    // -webkit-line-clamp: 2;
+  }
+
+  &__articles-list {
+    // grid-area: articles;
+    list-style: none;
+    counter-reset: series;
+    margin-bottom: 20px;
+    margin-left: 12px;
+  }
+
+  &__articles-item {
+    counter-increment: series;
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+    
+    &::before {
+      content: counter(series, decimal-leading-zero);
+      font-weight: 600;
+      font-size: 14px;
+      font-family: var(--outfit-font);
+      color: #79CC3D;
+    }
+
+    & + & {
+      margin-top: 28px;
+    }
   }
 
   &__more-parts {
+    margin-left: 12px;
     color: #79CC3D;
     font-weight: 500;
     font-size: 14px;
@@ -169,16 +209,24 @@
 
     .series-card__text-wrapper {
       grid-template-columns: 100%;
+      grid-template-rows: repeat(4, auto) 1fr;
       grid-template-areas: none;
       // grid-template-columns: auto 1fr;
       // grid-template-areas: "icon parts" "icon name" "description description" "stats stats" "articles articles" "more-parts more-parts";
-      padding: 36px;
+      padding: 36px 36px 40px;
       
       &::after {
         position: absolute;
         bottom: 36px;
         right: 36px;
+        width: 48px;
+        height: 48px;
+        background-size: 20px;
       }
+    }
+
+    .series-card__header {
+      margin-bottom: 24px;
     }
 
     .series-card__icon-wrapper {
@@ -219,17 +267,21 @@
     //   grid-area: description;
     // }
 
-    // .series-card__stats {
-    //   grid-area: stats;
-    // }
-
-    // .series-card__articles {
-    //   grid-area: articles;
-    // }
+    .series-card__stats {
+      // grid-area: stats;
+      gap: 16px;
+      // margin-bottom: 22px;
+      margin-bottom: 30px;
+      
+      @media (max-width: 767px) {
+        gap: 14px;
+      }
+    }
     
-    // .series-card__more-parts {
-    //   grid-area: more-parts;
-    // }
+    .series-card__more-parts {
+      // grid-area: more-parts;
+      margin-top: auto;
+    }
 
     // min-height: 220px;
 

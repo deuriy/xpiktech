@@ -21,14 +21,14 @@ if (! empty($block['anchor'])) {
 // Create class attribute allowing for custom "className" and "align" values.
 $block_style = get_field('block_style') ?? 'style_1';
 $block_style = str_replace('_', '-', $block_style);
-// $class_name = 'banner-section';
+$class_name = 'banner-section banner-section--' . esc_attr($block_style);
 if (! empty($block['className'])) {
     $class_name .= ' ' . $block['className'];
 }
 ?>
 
 <?php if ($title || $text || $image_id): ?>
-    <section <?php echo esc_attr($anchor); ?>class="banner-section banner-section--<?php echo esc_attr($block_style); ?>">
+    <section <?php echo esc_attr($anchor); ?>class="<?php echo esc_attr($class_name); ?>">
         <div class="container">
             <div class="banner-section__container">
                 <div class="banner banner-section__banner banner--<?php echo esc_attr($block_style); ?>">

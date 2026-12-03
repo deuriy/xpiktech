@@ -161,7 +161,7 @@ $heading_id = ! empty( $block['id'] )
 
 							<div class="series-card__stats">
 								<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
-									<div class="stat-item stat-item--other-series-card stat-item--reading-time">
+									<div class="stat-item stat-item--reading-time">
 										<?php
 										printf(
 											/* translators: %s: Total reading time in minutes. */
@@ -171,7 +171,7 @@ $heading_id = ! empty( $block['id'] )
 										?>
 									</div>
 								<?php endif; ?>
-								<div class="stat-item stat-item--other-series-card stat-item--article-count">
+								<div class="stat-item stat-item--article-count">
 									<?php
 									printf(
 										/* translators: %s: Number of articles in the category. */
@@ -183,9 +183,11 @@ $heading_id = ! empty( $block['id'] )
 							</div>
 
 							<?php if ( $item['posts'] ) : ?>
-								<ol class="series-card__articles">
+								<ol class="series-card__articles-list">
 									<?php foreach ( $item['posts'] as $post ) : ?>
-										<li class="series-card__article"><?php echo esc_html( get_the_title( $post ) ); ?></li>
+										<li class="series-card__articles-item">
+											<?php echo esc_html( get_the_title( $post ) ); ?>
+										</li>
 									<?php endforeach; ?>
 								</ol>
 							<?php endif; ?>

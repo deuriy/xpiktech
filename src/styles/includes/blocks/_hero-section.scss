@@ -285,4 +285,12 @@
       }
     }
   }
+
+  &--article-series {
+    padding: 24px 0 17px;
+
+    .hero-section__container {
+      grid-template-columns: 100%;
+    }
+  }
 }

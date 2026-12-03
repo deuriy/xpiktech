@@ -263,6 +263,29 @@
     }
   }
 
+  &__series-count {
+    display: inline-grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #73D5C1;
+    color: #005E59;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2857142857;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #005E59;
+    }
+  }
+
   // &__glow {
   //   &:nth-child(1) {
   //     animation: hero_glow1 2s linear infinite paused;
@@ -663,6 +686,59 @@
         line-height: 1.625;
         text-shadow: 0 0 2px rgba(0, 0, 0, 0.14);
       }
+    }
+  }
+
+  &--article-series {
+    grid-template-areas: none;
+    grid-template-columns: 1fr .7fr;
+    grid-template-rows: none;
+    gap: 32px;
+    height: 340px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1360 340' fill='none'%3E%3Cpath fill='%23fff' fill-opacity='.08' d='M0-318.085h2.081v976.17H0zM91.578-318.085h2.081v976.17h-2.08zM183.156-318.085h2.082v976.17h-2.082zM274.734-318.085h2.082v976.17h-2.082zM366.312-318.085h2.082v976.17h-2.082zM457.891-318.085h2.081v976.17h-2.081zM549.469-318.085h2.081v976.17h-2.081zM641.047-318.085h2.081v976.17h-2.081zM732.625-318.085h2.081v976.17h-2.081zM824.203-318.085h2.081v976.17h-2.081zM915.781-318.085h2.082v976.17h-2.082zM1007.36-318.085h2.08v976.17h-2.08zM1098.94-318.085h2.08v976.17h-2.08zM1190.52-318.085h2.08v976.17h-2.08zM1282.09-318.085h2.09v976.17h-2.09z'/%3E%3Cpath fill='%23fff' fill-opacity='.08' d='M0-318.085h1359.14v2.082H0zM0-226.504h1359.14v2.082H0zM0-134.923h1359.14v2.081H0zM0-43.342h1359.14v2.081H0zM0 48.239h1359.14v2.081H0zM0 139.82h1359.14v2.081H0zM0 231.401h1359.14v2.081H0zM0 322.982h1359.14v2.081H0zM0 414.563h1359.14v2.081H0zM0 506.144h1359.14v2.081H0zM0 597.725h1359.14v2.081H0z'/%3E%3C/svg%3E") center no-repeat, url("images/bg_hero_section_article_series@2x.webp") center no-repeat;
+
+    @media (min-width: 1024px) {
+      padding: 48px 56px;
+    }
+
+    .hero-block__breadcrumbs {
+      margin-bottom: 22px;
+    }
+
+    .hero-block__img-wrapper {
+      grid-area: auto;
+      align-self: center;
+      margin-bottom: 0;
+    }
+
+    .hero-block__title,
+    .hero-block__text {
+      margin-right: 0;
+    }
+
+    .hero-block__title {
+      margin-bottom: 11px;
+
+      .green-highlighted {
+        margin-left: 5px;
+      }
+
+      @media (min-width: 1024px) {
+        font-size: 44px;
+      }
+    }
+
+    .hero-block__text {
+      max-width: 560px;
+      margin-bottom: 0;
+
+      @media (min-width: 768px) {
+        line-height: 1.5;
+      }
+    }
+
+    &::after {
+      display: none;
     }
   }
 
