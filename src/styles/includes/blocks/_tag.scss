@@ -58,4 +58,39 @@
       border-radius: 100px;
     }
   }
+
+  &--featured-article {
+    padding: 6px 13px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+
+    svg path {
+      fill: #fff;
+      @extend .transition;
+    }
+
+    &:hover {
+      border-color: #79CC3D;
+      background: #79CC3D;
+      color: #003330;
+
+      svg path {
+        fill: #003330;
+      }
+    }
+  }
+
+  &--featured-article-first {
+    border-color: #79CC3D;
+    background: #79CC3D;
+    color: #003330;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #003330;
+    }
+  }
 }

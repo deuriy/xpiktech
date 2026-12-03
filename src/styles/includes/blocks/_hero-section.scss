@@ -293,4 +293,21 @@
       grid-template-columns: 100%;
     }
   }
+
+  &--blog {
+    @media (min-width: 1200px) {
+      padding: 25px 0 24px;
+    }
+
+    .hero-section__container {
+      @media (min-width: 1200px) {
+        grid-template-columns: 0.96fr 1fr;
+        gap: 27px;
+      }
+    }
+
+    .hero-section__hero-block-wrapper {
+      grid-row: auto;
+    }
+  }
 }

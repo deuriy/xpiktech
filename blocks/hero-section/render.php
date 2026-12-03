@@ -120,7 +120,7 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
           <div class="hero-block hero-block--<?php echo esc_attr($block_style); ?> hero-block-wrapper__block">
             <?php if ($hero_block['title'] || $hero_block['text']): ?>
               <div class="hero-block__text-wrapper">
-                <?php if ($block_style === 'services-page' || $block_style === 'solutions-page'  || $block_style === 'smart-ai-catalog' || $block_style === 'article-series'): ?>
+                <?php if ($block_style === 'services-page' || $block_style === 'solutions-page'  || $block_style === 'smart-ai-catalog' || $block_style === 'article-series' || $block_style === 'blog'): ?>
                   <nav class="breadcrumbs breadcrumbs--<?php echo $block_style ?> breadcrumbs--hero-block hero-block__breadcrumbs" aria-label="breadcrumb">
                     <ul class="breadcrumbs__list">
                       <li class="breadcrumbs__item">
@@ -158,8 +158,12 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
                     'exclude' => array_unique($excluded_category_ids),
                   ));
                   ?>
-                  <div class="hero-block__series-count">
-                    <?php echo esc_html(number_format_i18n(count($series_categories))); ?> article series
+                  <div class="hero-block__tag">
+                    <?php echo esc_html(number_format_i18n(count($series_categories))); ?> <?php echo __('article series') ?>
+                  </div>
+                <?php elseif ($block_style === 'blog'): ?>
+                  <div class="hero-block__tag">
+                    <?php echo __('Blog & Article Series') ?>
                   </div>
                 <?php endif; ?>
 
@@ -210,8 +214,18 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
               <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>
                 <span class="ico ico--arrow-right2"></span>
               </a>
+              
               <!-- <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Request a Free Demo</a> -->
-              <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>Book Demo</a>
+
+              <?php if ($block_style !== 'blog'): ?>
+                <a href="#contact-form-popup" class="<?php echo $button_classes ?>" data-fancybox>
+                  <?php echo __('Book Demo') ?>
+                </a>
+              <?php else: ?>
+                <a href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>" class="<?php echo $button_classes ?>">
+                  <?php echo __('Browse Article Series') ?>
+                </a>
+              <?php endif; ?>
             </div>
           <?php endif ?>
         </div>
@@ -331,10 +345,86 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
               <?php echo wp_get_attachment_image($engineer_block['guarantee_image'], 'full', false, array('class' => 'engineer-block__guarantee-img')); ?>
             <?php endif; ?>
           </div>
+        <?php elseif ($block_style === 'blog'): ?>
+          <?php
+            $featured_article_id = get_field('featured_article');
+          ?>
+          <?php if ($featured_article_id): ?>
+            <?php
+              $featured_image_id = get_post_thumbnail_id($featured_article_id);
+              $tags = get_the_tags($featured_article_id);
+            ?>
+
+            <div class="featured-article">
+              <?php if ($featured_image_id): ?>
+                <div class="featured-article__img-wrapper">
+                  <?php
+                    if (is_svg_by_attachment_id($featured_image_id)) {
+                      echo get_svg_inline_by_id($featured_image_id);
+                    } else {
+                      echo wp_get_attachment_image($featured_image_id, 'full', false, ['class' => 'featured-article__img']);
+                    }
+                  ?>
+                </div>
+              <?php endif ?>
+
+              <div class="featured-article__text-wrapper">
+                <?php if ($tags): ?>
+                  <ul class="tags-list featured-article__tags-list">
+                    <li class="tag tag--featured-article tag--featured-article-first">
+                      <?php echo __('Featured article', 'xpiktech') ?>
+                    </li>
+                    <?php foreach ($tags as $tag): ?>
+                      <li class="tag tag--featured-article">
+                        <?php
+                          $tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
+
+                          if (is_svg_by_attachment_id($tag_icon_id)) {
+                            echo get_svg_inline_by_id($tag_icon_id);
+                          } else {
+                            echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
+                          }
+                        ?>
+
+                        <span><?php echo $tag->name; ?></span>
+                      </li>
+                    <?php endforeach ?>
+                  </ul>
+                <?php endif ?>
+
+                <h2 class="featured-article__title">
+                  <?php echo get_the_title($featured_article_id) ?>
+                </h2>
+                
+                <div class="date-and-meter date-and-meter--featured-article featured-article__date-and-meter">
+                  <span class="date-and-meter__read-meter">
+                    <?php
+                      $reading_time = null;
+
+                      if (class_exists('BSFRT_ReadTime')) {
+                          $read_meter = BSFRT_ReadTime::get_instance();
+                          $reading_time = $read_meter->bsf_rt_calculate_reading_time(
+                              $featured_article_id,
+                              $read_meter->bsf_rt_options
+                          );
+                      }
+
+                      if ($reading_time !== null) {
+                          echo esc_html($reading_time) . ' min read';
+                      }
+                      // echo __('read', 'xpiktech');
+                    ?>
+                  </span>
+
+                  <?php echo get_the_date( 'M d, Y', $featured_article_id ); ?>
+                </div>
+              </div>
+            </div>
+          <?php endif; ?>
         <?php endif; ?>
       <?php endif; ?>
       
-      <?php if ($block_style !== 'services-page' && $block_style !== 'solutions-page' && $block_style !== 'ai-software-development' && $block_style !== 'smart-ai-catalog' && $block_style !== 'article-series'): ?>
+      <?php if ($block_style !== 'services-page' && $block_style !== 'solutions-page' && $block_style !== 'ai-software-development' && $block_style !== 'smart-ai-catalog' && $block_style !== 'article-series' && $block_style !== 'blog'): ?>
         <?php if ($text_block['title'] || $text_block['text']): ?>
           <div class="text-block hero-section__text-block">
             <?php if ($text_block['title']) : ?>

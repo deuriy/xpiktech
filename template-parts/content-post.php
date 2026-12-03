@@ -74,7 +74,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
                   if (is_svg_by_attachment_id($tag_icon_id)) {
                     echo get_svg_inline_by_id($tag_icon_id);
                   } else {
-                    echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'advantage-block__icon']);
+                    echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
                   }
                 ?>
 
@@ -164,11 +164,14 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
             <?php endif; ?>
           </div>
 
-          <div class="author-info__date-and-meter">
-            <?php the_date( 'M d, Y', '<span class="author-info__date">', '</span>' ); ?>
+          <div class="date-and-meter author-info__date-and-meter">
+            <?php the_date( 'M d, Y', '<span class="date-and-meter__date">', '</span>' ); ?>
 
-            <span class="author-info__read-meter">
-              <?php echo do_shortcode('[read_meter]') ?> read
+            <span class="date-and-meter__read-meter">
+              <?php
+                echo do_shortcode('[read_meter]');
+                echo __(' read', 'xpiktech');
+              ?>
             </span>
           </div>
         </div>

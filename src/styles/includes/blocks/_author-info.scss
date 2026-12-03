@@ -55,22 +55,22 @@
     color: #fff;
   }
 
-  &__date-and-meter {
-    font-size: 15px;
-    line-height: 1.333;
-    color: rgba(255, 255, 255, 0.75);
-  }
+  // &__date-and-meter {
+  //   font-size: 15px;
+  //   line-height: 1.333;
+  //   color: rgba(255, 255, 255, 0.75);
+  // }
 
-  &__read-meter {
-    &::before {
-      content: '·';
-      margin: 0 6px;
-    }
-  }
+  // &__read-meter {
+  //   &::before {
+  //     content: '·';
+  //     margin: 0 6px;
+  //   }
+  // }
 
-  .bsf-rt-display-label {
-    display: none;
-  }
+  // .bsf-rt-display-label {
+  //   display: none;
+  // }
 
   &--extended {
     gap: 2px 20px;
