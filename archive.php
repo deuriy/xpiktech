@@ -262,27 +262,27 @@ get_header();
 										continue;
 									}
 									?>
-									<a class="other-series-card other-series-cards__item" href="<?php echo esc_url( $category_link ); ?>">
-										<div class="other-series-card__img-wrapper">
+									<a class="series-card other-series-cards__item" href="<?php echo esc_url( $category_link ); ?>">
+										<div class="series-card__img-wrapper">
 											<?php if (is_svg_by_attachment_id($series['image_id'])): ?>
 												<?php echo get_svg_inline_by_id($series['image_id']) ?>
 											<?php else: ?>
-												<?php echo wp_get_attachment_image($series['image_id'], 'full', '', array('class' => 'other-series-card__img')); ?>
+												<?php echo wp_get_attachment_image($series['image_id'], 'full', '', array('class' => 'series-card__img')); ?>
 											<?php endif; ?>
 										</div>
 
-										<div class="other-series-card__text-wrapper">
+										<div class="series-card__text-wrapper">
 											<?php if ( $series['icon_id'] ) : ?>
-												<div class="other-series-card__icon-wrapper" aria-hidden="true">
+												<div class="series-card__icon-wrapper" aria-hidden="true">
 													<?php if (is_svg_by_attachment_id($series['icon_id'])): ?>
 														<?php echo get_svg_inline_by_id($series['icon_id']) ?>
 													<?php else: ?>
-														<?php echo wp_get_attachment_image($series['icon_id'], 'full', '', array('class' => 'other-series-card__icon')); ?>
+														<?php echo wp_get_attachment_image($series['icon_id'], 'full', '', array('class' => 'series-card__icon')); ?>
 													<?php endif; ?>
 												</div>
 											<?php endif; ?>
 											
-											<div class="other-series-card__parts">
+											<div class="series-card__parts">
 												<?php
 												printf(
 													/* translators: %s: Number of articles in the series. */
@@ -292,9 +292,9 @@ get_header();
 												?>
 											</div>
 
-											<h3 class="other-series-card__name"><?php echo esc_html( $other_category->name ); ?></h3>
+											<h3 class="series-card__name"><?php echo esc_html( $other_category->name ); ?></h3>
 
-											<div class="other-series-card__stats">
+											<div class="series-card__stats">
 												<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
 													<div class="stat-item stat-item--other-series-card stat-item--reading-time">
 														<?php

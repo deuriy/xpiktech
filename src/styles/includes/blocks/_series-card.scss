@@ -1,4 +1,4 @@
-.other-series-card {
+.series-card {
   position: relative;
   display: grid;
   grid-template-columns: 100%;
@@ -134,7 +134,7 @@
       background: rgba(121, 204, 61, 0.75);
     }
 
-    .other-series-card__text-wrapper {
+    .series-card__text-wrapper {
       &::after {
         background-color: #fff;
       }
