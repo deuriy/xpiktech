@@ -102,7 +102,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
         ?>
 
         <div class="article-series-block article-header__series">
-          <div class="article-series-block__title">Article Series</div>
+          <div class="article-series-block__title"><?php echo __('Article Series', 'xpiktech') ?></div>
 
           <?php if ( ! empty( $categories ) ): ?>
             <h3 class="article-series-block__category-name">

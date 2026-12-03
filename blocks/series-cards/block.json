@@ -1,0 +1,24 @@
+{
+  "name": "acf/series-cards",
+  "title": "Series Cards",
+  "description": "Displays article series from post categories.",
+  "category": "widgets",
+  "icon": "list-view",
+  "keywords": [
+    "series",
+    "categories",
+    "articles"
+  ],
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php",
+    "validate": "false"
+  },
+  "supports": {
+    "anchor": true,
+    "align": [
+      "wide",
+      "full"
+    ]
+  }
+}

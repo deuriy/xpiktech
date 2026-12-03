@@ -110,7 +110,7 @@ get_header();
 											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Blog', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
-											<a href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Article Series', 'xpiktech' ); ?></a>
+											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Article Series', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
 											<span class="breadcrumbs__text"><?php echo esc_html( $category->name ); ?></span>
@@ -321,7 +321,7 @@ get_header();
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
-						<a class="other-series-cards__btn btn-outline btn-outline--arrow-rect" href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>">
+						<a class="other-series-cards__btn btn-outline btn-outline--arrow-rect" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">
 							<?php esc_html_e( 'View all series', 'xpiktech' ); ?>
 						</a>
 					</div>
