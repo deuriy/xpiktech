@@ -181,7 +181,7 @@ $heading_id = ! empty($block['id'])
 				</div>
 				<p class="articles-directory__status" role="status" aria-live="polite"></p>
 
-				<button class="articles-directory__load-more btn-outline" type="button"<?php echo $articles_query->max_num_pages > 1 ? '' : ' hidden'; ?>>
+				<button class="articles-directory__load-more btn-outline btn-outline--articles-directory" type="button"<?php echo $articles_query->max_num_pages > 1 ? '' : ' hidden'; ?>>
 					<?php esc_html_e('Load more articles', 'xpiktech'); ?>
 				</button>
 

@@ -10,6 +10,7 @@
   color: #005E59;
   font-weight: 600;
   font-size: 14px;
+  font-family: var(--base-font);
   @extend .transition;
 
   &:hover {
