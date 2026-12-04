@@ -75,14 +75,55 @@
     .article-cards-section__header {
       grid-template-columns: 1fr auto;
       grid-template-areas: "title title" "filters count";
+      gap: 40px 16px;
+      margin-bottom: 39px;
+
+      @media (max-width: 767px) {
+        grid-template-columns: 100%;
+        grid-template-areas: "title" "filters" "count";
+        gap: 20px 16px;
+        margin-bottom: 19px;
+      }
     }
 
     .article-cards-section__title {
       grid-area: title;
+      font-size: 36px;
+      line-height: 1.2778;
+
+      @media (max-width: 767px) {
+        font-size: 28px;
+      }
     }
 
     .articles-directory__filters {
       grid-area: filters;
+
+      @media (max-width: 767px) {
+        flex-wrap: nowrap;
+        overflow: auto;
+        margin-right: -16px;
+        margin-left: -16px;
+        padding-right: 16px;
+        padding-left: 16px;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
     }
+
+    .articles-directory__filter {
+      @media (max-width: 767px) {
+        white-space: nowrap;
+      }
+    }
+
+    // .article-cards-section__series-cards {
+    //   @media (max-width: 767px) {
+    //     order: -1;
+    //   }
+    // }
   }
 }

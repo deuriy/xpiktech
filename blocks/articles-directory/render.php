@@ -151,12 +151,12 @@ $heading_id = ! empty($block['id'])
 			</h2>
 
 			<div class="articles-directory__filters" role="group" aria-label="<?php esc_attr_e('Filter articles by topic', 'xpiktech'); ?>">
-				<button class="tag articles-directory__filter articles-directory__filter--active" type="button" data-tag-id="0" aria-pressed="true">
+				<button class="tag tag--filter articles-directory__filter tag--active" type="button" data-tag-id="0" aria-pressed="true">
 					<?php esc_html_e('All', 'xpiktech'); ?>
 					<span class="articles-directory__filter-count"><?php echo esc_html(number_format_i18n($articles_query->found_posts)); ?></span>
 				</button>
 				<?php foreach ($article_tags as $tag) : ?>
-					<button class="tag articles-directory__filter" type="button" data-tag-id="<?php echo esc_attr((int) $tag->term_id); ?>" aria-pressed="false">
+					<button class="tag tag--filter articles-directory__filter" type="button" data-tag-id="<?php echo esc_attr((int) $tag->term_id); ?>" aria-pressed="false">
 						<?php echo esc_html($tag->name); ?>
 						<span class="articles-directory__filter-count"><?php echo esc_html(number_format_i18n($tag->count)); ?></span>
 					</button>

@@ -3,6 +3,10 @@
   border-radius: 20px;
   background: var(--lightgrey);
 
+  @media (max-width: 767px) {
+    padding: 16px;
+  }
+
   &__textarea {
     width: 100%;
     height: 88px;
@@ -26,25 +30,38 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 100%;
+      margin-top: 8px;
+    }
   }
 
   &__note {
     margin: 0;
     font-size: 14px;
     color: #616B6B;
+
+    @media (max-width: 767px) {
+      font-size: 12px;
+    }
   }
 
   .form-submit {
     margin: 0;
+
+    @media (max-width: 767px) {
+      display: grid;
+    }
   }
 }
 
-@media (max-width: 600px) {
-  .comment-form__submit-wrapper {
-    grid-template-columns: 1fr;
-  }
+// @media (max-width: 600px) {
+//   .comment-form__submit-wrapper {
+//     grid-template-columns: 1fr;
+//   }
 
-  .comment-form__submit-wrapper .form-submit {
-    justify-self: start;
-  }
-}
+//   .comment-form__submit-wrapper .form-submit {
+//     justify-self: start;
+//   }
+// }

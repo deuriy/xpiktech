@@ -122,5 +122,10 @@
 
   &--comment-form {
     padding: 13.5px 28px;
+
+    @media (max-width: 767px) {
+      border-radius: 14px;
+      font-weight: 500;
+    }
   }
 }

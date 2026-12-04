@@ -124,6 +124,7 @@
   &__code {
     display: block;
     counter-reset: xpiktech-code-line;
+    min-width: 370px;
   }
 
   &__line {

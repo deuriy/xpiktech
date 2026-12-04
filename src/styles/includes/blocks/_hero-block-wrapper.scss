@@ -40,7 +40,8 @@
     }
   }
 
-  &--solutions-page {
+  &--solutions-page,
+  &--blog {
     @media (max-width: 767px) {
       display: contents;
 

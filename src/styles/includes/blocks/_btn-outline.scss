@@ -56,9 +56,11 @@
 
   &--articles-directory {
     padding: 17px 32px;
+    border-width: 1.5px;
     border-color: var(--darkgreen);
     border-radius: 14px;
     font-weight: 600;
+    letter-spacing: 0;
     color: var(--darkgreen);
   }
 }

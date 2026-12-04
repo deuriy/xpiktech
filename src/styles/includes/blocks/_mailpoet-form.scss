@@ -3,6 +3,10 @@
     padding: 36px;
     border-radius: 24px;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 922 262' fill='none'%3E%3Cpath fill='%23fff' fill-opacity='.06' d='M0 0h1v262H0zM40 0h1v262h-1zM80 0h1v262h-1zM120 0h1v262h-1zM160 0h1v262h-1zM200 0h1v262h-1zM240 0h1v262h-1zM280 0h1v262h-1zM320 0h1v262h-1zM360 0h1v262h-1zM400 0h1v262h-1zM440 0h1v262h-1zM480 0h1v262h-1zM520 0h1v262h-1zM560 0h1v262h-1zM600 0h1v262h-1zM640 0h1v262h-1zM680 0h1v262h-1zM720 0h1v262h-1zM760 0h1v262h-1zM800 0h1v262h-1zM840 0h1v262h-1zM880 0h1v262h-1zM920 0h1v262h-1z'/%3E%3Cpath fill='%23fff' fill-opacity='.06' d='M0 0h922v1H0zM0 40h922v1H0zM0 80h922v1H0zM0 120h922v1H0zM0 160h922v1H0zM0 200h922v1H0zM0 240h922v1H0z'/%3E%3C/svg%3E") center / cover no-repeat, linear-gradient(135deg, #209E6D 14.29%, #005E59 85.71%);
+    
+    @media (max-width: 767px) {
+      padding: 24px;
+    }
   }
 
   &:is(form) {
@@ -14,6 +18,11 @@
     grid-template-rows: auto auto 1fr;
     grid-template-areas: "icon text-input button" "title text-input button" "text text-input button";
     gap: 12px;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 100%;
+      grid-template-areas: "icon" "title" "text" "text-input" "button";
+    }
   }
 
   .mailpoet-heading,
@@ -36,28 +45,41 @@
     // margin-bottom: 8px;
     font-size: 26px;
     line-height: 1.25;
+
+    @media (max-width: 767px) {
+      font-size: 20px;
+      line-height: 1.4;
+    }
   }
 
   .mailpoet_form_paragraph {
     grid-area: text;
     font-size: 16px;
     line-height: 1.5;
+
+    @media (max-width: 767px) {
+      font-size: 14px;
+      line-height: 1.42857143;
+    }
   }
 
   div.mailpoet_paragraph {
     margin-bottom: 0;
 
     .mailpoet_text {
-      max-width: 300px;
       height: 56px;
-      margin-right: 0 !important;
-      margin-left: auto !important;
       padding-right: 18px !important;
       padding-left: 18px !important;
       border: none;
       outline: none;
       border-radius: 14px;
       font-size: 16px;
+
+      @media (min-width: 768px) {
+        max-width: 300px;
+        margin-right: 0 !important;
+        margin-left: auto !important;
+      }
     }
     
     &:has(>.mailpoet_text) {

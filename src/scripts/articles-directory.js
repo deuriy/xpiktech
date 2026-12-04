@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
         activeTagId = Number(filter.dataset.tagId) || 0;
         filters.forEach((item) => {
           const isActive = item === filter;
-          item.classList.toggle('articles-directory__filter--active', isActive);
+          item.classList.toggle('tag--active', isActive);
           item.setAttribute('aria-pressed', String(isActive));
         });
         loadPage(1, false);
