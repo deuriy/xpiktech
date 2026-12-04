@@ -101,11 +101,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       updateCount(result.data.count, result.data.countLabel);
       showMessage(result.data.message);
+      commentForm.reset();
 
-      if (window.addComment && document.getElementById('cancel-comment-reply-link')) {
+      if (
+        window.addComment &&
+        typeof window.addComment.cancel === 'function' &&
+        document.getElementById('cancel-comment-reply-link')
+      ) {
         window.addComment.cancel();
       }
-      commentForm.reset();
     } catch (error) {
       showMessage(error.message, true);
     } finally {
