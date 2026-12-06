@@ -250,10 +250,16 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
 
         <?php if( ! empty( $prev_post ) ): ?>
           <a href="<?php echo get_permalink( $prev_post ); ?>" class="post-navigation-block post-navigation-block--prev">
-            <?php if (has_post_thumbnail($prev_post)): ?>
-              <?php echo get_the_post_thumbnail( $prev_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
-            <?php endif ?>
-            <div class="post-navigation-block__label">PREVIOUS ARTICLE</div>
+            <div class="post-navigation-block__img-wrapper">
+              <?php if (has_post_thumbnail($prev_post)): ?>
+                <?php echo get_the_post_thumbnail( $prev_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
+              <?php endif ?>
+            </div>
+
+            <div class="post-navigation-block__label">
+              <?php echo __('PREVIOUS ARTICLE', 'xpiktech') ?>
+            </div>
+
             <h3 class="post-navigation-block__title">
               <?php echo esc_html( $prev_post->post_title ); ?>
             </h3>
@@ -262,13 +268,17 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
 
         <?php if( ! empty( $next_post ) ): ?>
           <a href="<?php echo get_permalink( $next_post ); ?>" class="post-navigation-block post-navigation-block--next">
-            <div class="post-navigation-block__label">NEXT ARTICLE</div>
+            <div class="post-navigation-block__label">
+              <?php echo __('NEXT ARTICLE', 'xpiktech') ?>
+            </div>
             <h3 class="post-navigation-block__title">
               <?php echo esc_html( $next_post->post_title ); ?>
             </h3>
-            <?php if (has_post_thumbnail($next_post)): ?>
-              <?php echo get_the_post_thumbnail( $next_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
-            <?php endif ?>
+            <div class="post-navigation-block__img-wrapper">
+              <?php if (has_post_thumbnail($next_post)): ?>
+                <?php echo get_the_post_thumbnail( $next_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
+              <?php endif ?>
+            </div>
           </a>
         <?php endif; ?>
       </div>

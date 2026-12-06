@@ -820,6 +820,7 @@
     .hero-block__title,
     .hero-block__text {
       @media (min-width: 768px) {
+        max-width: 440px;
         margin-right: 0;
       }
     }

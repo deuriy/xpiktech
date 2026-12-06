@@ -1020,3 +1020,5 @@ document.addEventListener('click', function (e) {
 </script>
 	<?php
 }, 100);
+
+add_filter('mailpoet_subscription_limit_enabled', '__return_false');

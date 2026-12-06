@@ -13,8 +13,11 @@
   text-decoration: none;
   transition: background .3s, border-color .3s;
 
-  &__img {
+  &__img-wrapper {
     grid-area: image;
+  }
+
+  &__img {
     border-radius: 14px;
     vertical-align: middle;
   }

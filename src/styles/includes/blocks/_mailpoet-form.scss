@@ -23,6 +23,53 @@
       grid-template-columns: 100%;
       grid-template-areas: "icon" "title" "text" "text-input" "button";
     }
+
+    &.mailpoet_form_successfully_send {
+      grid-template-columns: 360px 1fr;
+      grid-template-areas: "icon message" "title message" "text message";
+
+      .mailpoet_form_image,
+      .mailpoet-heading,
+      .mailpoet_form_paragraph {
+        visibility: visible !important;
+      }
+
+      .mailpoet_message {
+        grid-area: message;
+        display: grid;
+        align-items: center;
+      }
+
+      div.mailpoet_paragraph {
+        &:has(>.mailpoet_text),
+        &:has(>.mailpoet_submit) {
+          display: none;
+        }
+      }
+
+      .mailpoet_validate_success {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 12px;
+        position: static;
+        transform: none;
+        padding: 13px 16px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 14px;
+        text-align: left;
+        color: #FFF;
+
+        &::before {
+          content: '';
+          width: 28px;
+          height: 28px;
+          border-radius: 50px;
+          background: #79CC3D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23003330' d='m14.533 5.03-8 8a.75.75 0 0 1-1.063 0l-3.5-3.5a.751.751 0 0 1 1.063-1.062l2.969 2.97 7.47-7.469a.751.751 0 0 1 1.062 1.063z'/%3E%3C/svg%3E") center / 16px no-repeat;
+        }
+      }
+    }
   }
 
   .mailpoet-heading,
@@ -70,15 +117,30 @@
       height: 56px;
       padding-right: 18px !important;
       padding-left: 18px !important;
-      border: none;
+      border: 2px solid transparent;
       outline: none;
+      // outline: 2px solid transparent;
       border-radius: 14px;
+      background: #FFF;
+      color: #172424;
       font-size: 16px;
+      @extend .transition;
+
+      &:focus {
+        &:not(.parsley-error) {
+          border-color: #79CC3D;
+          box-shadow: 0 0 0px 4px rgba(121, 204, 61, 0.35);
+        }
+      }
+
+      &.parsley-error {
+        border-color: #D13333;
+      }
 
       @media (min-width: 768px) {
         max-width: 300px;
         margin-right: 0 !important;
-        margin-left: auto !important;
+        // margin-left: auto !important;
       }
     }
     
@@ -86,6 +148,7 @@
       z-index: 1;
       grid-area: text-input;
       align-self: center;
+      margin-left: 27px;
     }
 
     &:has(>.mailpoet_submit) {
@@ -102,9 +165,27 @@
     font-weight: 600;
     font-size: 16px;
     line-height: 1.3125;
+    cursor: pointer;
+    @extend .transition;
+
+    &:hover {
+      background: #292929;
+      color: #E3F03D;
+    }
   }
 
   .mailpoet_message {
     grid-area: text-input;
+  }
+
+  .parsley-errors-list {
+    position: absolute;
+    margin-top: 10px;
+
+    li {
+      color: #FFCCCC;
+      font-weight: 500;
+      font-size: 13px;
+    }
   }
 }

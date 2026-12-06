@@ -252,6 +252,14 @@
         border-bottom: none;
       }
 
+      tr {
+        &:hover {
+          td {
+            background: #E3F5EB;
+          }
+        }
+      }
+
       th {
         // height: 56px;
         padding: 18px;
