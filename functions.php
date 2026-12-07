@@ -1021,4 +1021,4 @@ document.addEventListener('click', function (e) {
 	<?php
 }, 100);
 
-add_filter('mailpoet_subscription_limit_enabled', '__return_false');
+// add_filter('mailpoet_subscription_limit_enabled', '__return_false');
