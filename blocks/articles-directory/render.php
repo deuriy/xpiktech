@@ -141,7 +141,7 @@ $heading_id = ! empty($block['id'])
 ?>
 
 <section<?php echo $anchor ? ' id="' . esc_attr($anchor) . '"' : ''; ?> class="article-cards-section article-cards-section--with-filter<?php echo esc_attr($class_name); ?>" aria-labelledby="<?php echo esc_attr($heading_id); ?>" data-articles-directory data-total="<?php echo esc_attr((int) $articles_query->found_posts); ?>" data-max-pages="<?php echo esc_attr(max(1, (int) $articles_query->max_num_pages)); ?>" data-per-page="6">
-	<div class="container">
+	<div class="container article-cards-section__container">
 		<div class="article-cards-section__header">
 			<h2 class="article-cards-section__title" id="<?php echo esc_attr($heading_id); ?>">
 				<?php if ($title_parts) : ?>

@@ -53,6 +53,13 @@
       border-radius: 50%;
       background: #79CC3D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23003330' d='M12.752 4v6.5a.75.75 0 1 1-1.5 0V5.813l-6.72 6.718a.751.751 0 1 1-1.062-1.063l6.72-6.718H5.501a.75.75 0 1 1 0-1.5h6.5a.75.75 0 0 1 .75.75'/%3E%3C/svg%3E") center / 16px no-repeat;
       @extend .transition;
+
+      @media (max-width: 767px) {
+        align-self: end;
+        width: 30px;
+        height: 30px;
+        background-size: 14px;
+      }
     }
   }
 
@@ -102,6 +109,11 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    @media (max-width: 767px) {
+      font-size: 14px;
+      line-height: 1.2857142857;
+    }
   }
 
   &__stats {

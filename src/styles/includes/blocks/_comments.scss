@@ -28,7 +28,18 @@
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 16px;
-    margin-left: var(--comment-indent, 0px);
+
+    &__children {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: 46px;
+      margin-top: 30px;
+      padding-left: 56px;
+
+      &:empty {
+        display: none;
+      }
+    }
 
     &__avatar {
       display: grid;
@@ -169,6 +180,10 @@
     line-height: 1.4;
     transition: background-color 0.2s ease, color 0.2s ease;
 
+    &[hidden] {
+      display: none;
+    }
+
     &:hover,
     &:focus-visible {
       background: #005e59;
@@ -199,8 +214,12 @@
     }
 
     .comment-card {
-      margin-left: min(var(--comment-indent, 0px), 84px);
       gap: 11px;
+
+      &__children {
+        gap: 30px;
+        padding-left: 42px;
+      }
 
       &__avatar {
         flex-basis: 36px;

@@ -46,6 +46,23 @@ document.addEventListener('DOMContentLoaded', () => {
     return result.data;
   }
 
+  function appendCommentCards(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+
+    Array.from(template.content.children).forEach(commentCard => {
+      const parentId = Number(commentCard.dataset.parentId);
+      const parentCard = parentId ? document.getElementById(`comment-${parentId}`) : null;
+      const parentChildren = parentCard?.querySelector(':scope > .comment-card__children');
+
+      if (parentChildren) {
+        parentChildren.append(commentCard);
+      } else {
+        commentsList.append(commentCard);
+      }
+    });
+  }
+
   loadMoreButton?.addEventListener('click', async () => {
     loadMoreButton.disabled = true;
     const originalLabel = loadMoreButton.textContent;
@@ -61,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
         exclude: newCommentIds.join(',')
       });
 
-      commentsList.insertAdjacentHTML('beforeend', result.html);
+      appendCommentCards(result.html);
       commentsList.dataset.offset = result.offset;
       loadMoreButton.hidden = !result.hasMore;
     } catch (error) {
@@ -95,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (result.data.approved) {
-        commentsList.insertAdjacentHTML('beforeend', result.data.html);
+        appendCommentCards(result.data.html);
         newCommentIds.push(result.data.commentId);
       }
 
@@ -103,12 +120,12 @@ document.addEventListener('DOMContentLoaded', () => {
       showMessage(result.data.message);
       commentForm.reset();
 
-      if (
-        window.addComment &&
-        typeof window.addComment.cancel === 'function' &&
-        document.getElementById('cancel-comment-reply-link')
-      ) {
-        window.addComment.cancel();
+      const cancelReplyLink = document.getElementById('cancel-comment-reply-link');
+      if (cancelReplyLink && cancelReplyLink.style.display !== 'none') {
+        cancelReplyLink.click();
+      } else {
+        const commentParentField = commentForm.querySelector('[name="comment_parent"]');
+        if (commentParentField) commentParentField.value = '0';
       }
     } catch (error) {
       showMessage(error.message, true);

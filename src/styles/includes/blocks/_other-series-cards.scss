@@ -17,6 +17,10 @@
     font-size: 15px;
     line-height: 1.333;
     color: #616B6B;
+
+    @media (max-width: 767px) {
+      font-size: 14px;
+    }
   }
 
   &__item {
@@ -34,6 +38,10 @@
   &__btn {
     width: 100%;
     margin-top: 18px;
+
+    @media (max-width: 767px) {
+      margin-top: 24px;
+    }
   }
 
   // &__button {

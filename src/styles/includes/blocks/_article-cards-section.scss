@@ -77,6 +77,17 @@
   }
 
   &--with-filter {
+    @media (max-width: 767px) {
+      padding: 47px 0;
+    }
+
+    .article-cards-section__container {
+      @media (max-width: 767px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
     .article-cards-section__header {
       grid-template-columns: 1fr auto;
       grid-template-areas: "title title" "filters count";
@@ -87,6 +98,7 @@
         grid-template-columns: 100%;
         grid-template-areas: "title" "filters" "count";
         gap: 20px 16px;
+        margin-top: 46px;
         margin-bottom: 19px;
       }
     }
@@ -125,10 +137,16 @@
       }
     }
 
-    // .article-cards-section__series-cards {
-    //   @media (max-width: 767px) {
-    //     order: -1;
-    //   }
-    // }
+    .article-cards-section__main {
+      @media (max-width: 767px) {
+        display: contents;
+      }
+    }
+
+    .article-cards-section__series-cards {
+      @media (max-width: 767px) {
+        order: -1;
+      }
+    }
   }
 }

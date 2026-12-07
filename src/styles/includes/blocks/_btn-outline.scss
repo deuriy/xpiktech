@@ -46,6 +46,11 @@
     font-weight: 500;
     font-family: var(--outfit-font);
 
+    @media (max-width: 767px) {
+      // font-size: 14px;
+      font-family: var(--base-font);
+    }
+
     &::after {
       content: '';
       width: 16px;

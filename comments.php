@@ -57,11 +57,7 @@ $comments = xpiktech_get_post_comments( $post_id, $per_page );
 		data-offset="<?php echo esc_attr( count( $comments ) ); ?>"
 		data-total="<?php echo esc_attr( $comment_count ); ?>"
 	>
-		<?php
-		foreach ( $comments as $comment ) {
-			xpiktech_render_comment_card( $comment );
-		}
-		?>
+		<?php xpiktech_render_comment_cards( $comments ); ?>
 	</div>
 
 	<?php if ( $comment_count > count( $comments ) ) : ?>

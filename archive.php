@@ -110,9 +110,6 @@ get_header();
 											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Blog', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
-											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Article Series', 'xpiktech' ); ?></a>
-										</li>
-										<li class="breadcrumbs__item">
 											<span class="breadcrumbs__text"><?php echo esc_html( $category->name ); ?></span>
 										</li>
 									</ul>

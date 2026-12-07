@@ -82,6 +82,7 @@
     @media (max-width: 767px) {
       grid-template-columns: 100%;
       grid-template-areas: "breadcrumbs" "tags" "title" "info" "series";
+      padding: 24px 20px 20px;
     }
   }
 
@@ -126,6 +127,7 @@
     @media (max-width: 767px) {
       font-size: 30px;
       line-height: 1.26666667;
+      font-family: var(--outfit-font);
     }
   }
 

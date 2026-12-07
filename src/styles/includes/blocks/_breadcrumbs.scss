@@ -47,10 +47,17 @@
   }
 
   &--article-header {
-    .breadcrumbs__item:not(:last-child)::after {
-      margin: 0 7px 0 3px;
-      color: #fff;
-      opacity: 0.75;
+    .breadcrumbs__item {
+      @media (max-width: 767px) {
+        font-family: var(--outfit-font);
+        line-height: 1.42857143;
+      }
+
+      &:not(:last-child)::after {
+        margin: 0 7px 0 3px;
+        color: #fff;
+        opacity: 0.75;
+      }
     }
 
     .breadcrumbs__link {

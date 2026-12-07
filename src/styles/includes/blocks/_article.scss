@@ -4,7 +4,7 @@
     background: #fff;
 
     @media (max-width: 767px) {
-      padding: 20px 0 18px;
+      padding: 9px 0 18px;
     }
   }
 
@@ -145,6 +145,11 @@
         background: #EDF7E0;
         overflow: hidden;
 
+        @media (max-width: 767px) {
+          column-gap: 12px;
+          padding: 19px 20px;
+        }
+
         .wp-block-heading {
           &:not(:last-child) {
             margin-bottom: 3px;
@@ -154,6 +159,11 @@
         .wp-block-paragraph {
           font-size: 16px;
           line-height: 1.55;
+
+          @media (max-width: 767px) {
+            font-size: 14px;
+            line-height: 1.4285714286;
+          }
         }
 
         &::before {

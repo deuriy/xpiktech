@@ -431,7 +431,32 @@ function xpiktech_get_comment_depth($comment)
 	return $depth;
 }
 
-function xpiktech_render_comment_card($comment)
+function xpiktech_render_comment_cards($comments)
+{
+	$comments_by_id = array();
+	$children       = array();
+	$roots          = array();
+
+	foreach ($comments as $comment) {
+		$comments_by_id[(int) $comment->comment_ID] = $comment;
+	}
+
+	foreach ($comments as $comment) {
+		$parent_id = (int) $comment->comment_parent;
+
+		if ($parent_id && isset($comments_by_id[$parent_id])) {
+			$children[$parent_id][] = $comment;
+		} else {
+			$roots[] = $comment;
+		}
+	}
+
+	foreach ($roots as $comment) {
+		xpiktech_render_comment_card($comment, $children);
+	}
+}
+
+function xpiktech_render_comment_card($comment, $children = array())
 {
 	$author       = get_comment_author($comment);
 	$author_parts = preg_split('/\s+/u', trim($author), -1, PREG_SPLIT_NO_EMPTY);
@@ -454,8 +479,8 @@ function xpiktech_render_comment_card($comment)
 		id="comment-<?php echo esc_attr($comment->comment_ID); ?>"
 		class="comment-card"
 		data-comment-id="<?php echo esc_attr($comment->comment_ID); ?>"
+		data-parent-id="<?php echo esc_attr((int) $comment->comment_parent); ?>"
 		data-depth="<?php echo esc_attr($depth); ?>"
-		style="--comment-indent: <?php echo esc_attr(min(250, max(0, $depth - 1) * 56)); ?>px"
 	>
 		<div class="comment-card__avatar" aria-hidden="true"><?php echo esc_html($initials); ?></div>
 		<div id="div-comment-<?php echo esc_attr($comment->comment_ID); ?>" class="comment-card__body">
@@ -491,6 +516,15 @@ function xpiktech_render_comment_card($comment)
 				?>
 			<?php endif; ?>
 		</div>
+		<?php if (! empty($children[(int) $comment->comment_ID])) : ?>
+			<div class="comment-card__children">
+				<?php
+				foreach ($children[(int) $comment->comment_ID] as $child) {
+					xpiktech_render_comment_card($child, $children);
+				}
+				?>
+			</div>
+		<?php endif; ?>
 	</article>
 	<?php
 	$GLOBALS['comment'] = $previous_comment;
@@ -531,9 +565,7 @@ function xpiktech_ajax_load_comments()
 	$comments = xpiktech_get_post_comments($post_id, 10, $offset, $exclude);
 
 	ob_start();
-	foreach ($comments as $comment) {
-		xpiktech_render_comment_card($comment);
-	}
+	xpiktech_render_comment_cards($comments);
 	$html = ob_get_clean();
 
 	wp_send_json_success(
@@ -569,7 +601,7 @@ function xpiktech_ajax_post_comment()
 	$approved = '1' === (string) $comment->comment_approved;
 	ob_start();
 	if ($approved) {
-		xpiktech_render_comment_card($comment);
+		xpiktech_render_comment_cards(array($comment));
 	}
 	$html = ob_get_clean();
 
