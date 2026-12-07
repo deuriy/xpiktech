@@ -321,7 +321,7 @@ get_header();
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
-						<a class="other-series-cards__btn btn-outline btn-outline--arrow-rect" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">
+						<a class="other-series-cards__btn btn-outline btn-outline--arrow-rect" href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>">
 							<?php esc_html_e( 'View all series', 'xpiktech' ); ?>
 						</a>
 					</div>

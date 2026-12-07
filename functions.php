@@ -455,7 +455,7 @@ function xpiktech_render_comment_card($comment)
 		class="comment-card"
 		data-comment-id="<?php echo esc_attr($comment->comment_ID); ?>"
 		data-depth="<?php echo esc_attr($depth); ?>"
-		style="--comment-indent: <?php echo esc_attr(min(250, max(0, $depth - 1) * 50)); ?>px"
+		style="--comment-indent: <?php echo esc_attr(min(250, max(0, $depth - 1) * 56)); ?>px"
 	>
 		<div class="comment-card__avatar" aria-hidden="true"><?php echo esc_html($initials); ?></div>
 		<div id="div-comment-<?php echo esc_attr($comment->comment_ID); ?>" class="comment-card__body">
