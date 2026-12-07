@@ -70,17 +70,19 @@ $password_required = post_password_required();
           <ul class="tags-list article-header__tags-list">
             <?php foreach ($tags as $tag): ?>
               <li class="tag tag--article-header">
-                <?php
-                  $tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
+                <a href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>" class="tag__link">
+                  <?php
+                    $tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
 
-                  if (is_svg_by_attachment_id($tag_icon_id)) {
-                    echo get_svg_inline_by_id($tag_icon_id);
-                  } else {
-                    echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
-                  }
-                ?>
+                    if (is_svg_by_attachment_id($tag_icon_id)) {
+                      echo get_svg_inline_by_id($tag_icon_id);
+                    } else {
+                      echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
+                    }
+                  ?>
 
-                <span><?php echo $tag->name; ?></span>
+                  <?php echo $tag->name; ?>
+                </a>
               </li>
             <?php endforeach ?>
           </ul>
@@ -214,7 +216,18 @@ $password_required = post_password_required();
         <ul class="tags-list article__tags-list">
           <?php foreach ($tags as $tag): ?>
             <li class="tag">
-              <?php echo $tag->name ?>
+              <a href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>" class="tag__link">
+                <?php
+                  $tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
+
+                  if (is_svg_by_attachment_id($tag_icon_id)) {
+                    echo get_svg_inline_by_id($tag_icon_id);
+                  } else {
+                    echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
+                  }
+                ?>
+                <?php echo esc_html( $tag->name ); ?>
+              </a>
             </li>
           <?php endforeach ?>
         </ul>

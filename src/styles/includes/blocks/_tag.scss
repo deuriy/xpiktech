@@ -13,11 +13,31 @@
   font-family: var(--base-font);
   @extend .transition;
 
+  svg {
+    path {
+      fill: #005E59;
+      @extend .transition;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    color: inherit;
+  }
+
   &--active,
   &:hover {
     border-color: #005E59;
     background: #005E59;
     color: #fff;
+
+    svg path {
+      fill: #FFF;
+    }
 
     .articles-directory__filter-count {
       background: rgba(255, 255, 255, .2);
@@ -40,12 +60,12 @@
       font-size: 12px;
     }
 
-    svg {
-      path {
-        fill: #fff;
-        @extend .transition;
-      }
-    }
+    // svg {
+    //   path {
+    //     fill: #fff;
+    //     @extend .transition;
+    //   }
+    // }
 
     &:first-child,
     &:hover {
