@@ -20,7 +20,7 @@
 
     &:not(.article__body--full-width) {
       @media (min-width: 1024px) {
-        grid-template-columns: 300px 1fr;
+        grid-template-columns: 300px minmax(0, 1fr);
         align-items: start;
         gap: 27px;
       }
@@ -212,6 +212,40 @@
           }
         }
       }
+
+      &:is(ul) {
+        list-style: none;
+        padding-inline-start: 0;
+
+        li {
+          position: relative;
+          padding-inline-start: 26px;
+
+          ul.wp-block-list {
+            margin-top: 8px;
+            margin-left: 6px;
+          }
+
+          li {
+            &::before {
+              border: 1.5px solid #005E59;
+              background: transparent;
+            }
+          }
+
+          &::before {
+            content: '';
+            box-sizing: border-box;
+            position: absolute;
+            top: 10px;
+            left: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #79CC3D;
+          }
+        }
+      }
     }
 
     .wp-block-image {
@@ -291,23 +325,23 @@
       }
     }
 
+    .wp-block-separator {
+      &.is-style-default {
+        display: block;
+        width: 100%;
+        height: 6px;
+        margin: 24px 0 40px;
+        border: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 922 6' fill='none'%3E%3Cpath fill='%23dbe6e3' d='M0 3h421v1H0z'/%3E%3Ccircle cx='441' cy='3' r='3' fill='%23005e59'/%3E%3Ccircle cx='461' cy='3' r='3' fill='%2379cc3d'/%3E%3Ccircle cx='481' cy='3' r='3' fill='%23005e59'/%3E%3Cpath fill='%23dbe6e3' d='M501 3h421v1H501z'/%3E%3C/svg%3E") center no-repeat;
+      }
+    }
+
     .mailpoet_form {
       margin-bottom: 24px;
 
       .mailpoet_form {
         margin-bottom: 0;
       }
-    }
-  }
-
-  &__content {
-    &::after {
-      content: '';
-      display: block;
-      width: 100%;
-      height: 6px;
-      margin: 24px 0 40px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 922 6' fill='none'%3E%3Cpath fill='%23dbe6e3' d='M0 3h421v1H0z'/%3E%3Ccircle cx='441' cy='3' r='3' fill='%23005e59'/%3E%3Ccircle cx='461' cy='3' r='3' fill='%2379cc3d'/%3E%3Ccircle cx='481' cy='3' r='3' fill='%23005e59'/%3E%3Cpath fill='%23dbe6e3' d='M501 3h421v1H501z'/%3E%3C/svg%3E") center no-repeat;
     }
   }
 
@@ -324,6 +358,20 @@
 
     @media (max-width: 767px) {
       margin-top: 20px;
+    }
+  }
+
+  &.post-password-required {
+    .article__main-wrapper {
+      background: transparent;
+
+      @media (min-width: 768px) {
+        padding: 60px 0;
+      }
+    }
+
+    .article__body {
+      padding: 0;
     }
   }
 }

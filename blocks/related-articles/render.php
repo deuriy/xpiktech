@@ -89,7 +89,6 @@ $heading_id = ! empty( $block['id'] )
 			</h2>
 			<a class="related-articles__view-all" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">
 				<?php esc_html_e( 'View all articles', 'xpiktech' ); ?>
-				<span aria-hidden="true">&rarr;</span>
 			</a>
 		</div>
 

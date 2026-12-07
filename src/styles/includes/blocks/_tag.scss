@@ -60,6 +60,10 @@
     border-color: #fff;
     font-size: 13px;
     line-height: 1.3076923077;
+
+    @media (max-width: 767px) {
+      font-size: 12px;
+    }
     
     &:first-child {
       background: rgba(0, 94, 89, 0.92);
@@ -109,5 +113,15 @@
     padding: 10px 8px 10px 20px;
     font-size: 16px;
     line-height: 1.3125;
+
+    &:hover {
+      background: #E3F5EB;
+      color: #005E59;
+
+      .articles-directory__filter-count {
+        background: transparent;
+        color: #005E59;
+      }
+    }
   }
 }

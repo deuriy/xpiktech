@@ -80,4 +80,31 @@
       opacity: 1;
     }
   }
+
+  &--category-header {
+    @media (max-width: 767px) {
+      .breadcrumbs__item {
+        font-size: 12px;
+        line-height: 1.4283333333;
+
+        &:not(:last-child)::after {
+          margin: 0 6px 0 3px;
+          opacity: 1;
+        }
+      }
+
+      .breadcrumbs__link,
+      .breadcrumbs__text {
+        opacity: 1;
+      }
+
+      .breadcrumbs__link {
+        color: rgba(255, 255, 255, .75);
+      }
+
+      .breadcrumbs__text {
+        color: #79CC3D;
+      }
+    }
+  }
 }

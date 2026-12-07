@@ -31,7 +31,8 @@ $tags = get_the_tags();
 
 	<div class="article-card__content">
 		<div class="article-card__reading-time">
-			<?php echo do_shortcode( '[read_meter]' ); ?> <?php esc_html_e( 'read', 'xpiktech' ); ?>
+			<?php echo do_shortcode( '[read_meter]' ); ?>
+			<?php esc_html_e( 'read', 'xpiktech' ); ?>
 		</div>
 
 		<h2 class="article-card__title grad-text">

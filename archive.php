@@ -101,7 +101,7 @@ get_header();
 					<div class="container">
 						<div class="category-header">
 							<div class="category-header__content">
-								<nav class="breadcrumbs breadcrumbs--article-header category-header__breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'xpiktech' ); ?>">
+								<nav class="breadcrumbs breadcrumbs--category-header category-header__breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'xpiktech' ); ?>">
 									<ul class="breadcrumbs__list">
 										<li class="breadcrumbs__item">
 											<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Home', 'xpiktech' ); ?></a>

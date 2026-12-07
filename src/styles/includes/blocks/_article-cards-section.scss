@@ -39,6 +39,10 @@
 
     .green-highlighted {
       margin-left: 6px;
+
+      @media (max-width: 767px) {
+        margin-left: 3px;
+      }
     }
   }
 
@@ -64,6 +68,7 @@
 
     @media (max-width: 767px) {
       grid-template-columns: 100%;
+      gap: 16px;
     }
   }
 

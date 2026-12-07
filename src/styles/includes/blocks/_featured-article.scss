@@ -82,6 +82,10 @@
   &__title-link {
     color: inherit;
     text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
   }
 
   &__date-and-meter {

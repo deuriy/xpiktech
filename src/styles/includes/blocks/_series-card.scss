@@ -230,6 +230,13 @@
     }
   }
 
+  &:hover {
+    .series-card__name {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+
   &--extended {
     border-radius: 24px;
 

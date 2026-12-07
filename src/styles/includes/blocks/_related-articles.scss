@@ -30,19 +30,27 @@
   &__view-all {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: var(--darkgreen);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    text-underline-offset: 5px;
+
+    &::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Cpath fill='%23005e59' d='m15.785 9.597-5.063 5.062a.845.845 0 0 1-1.195-1.195l3.621-3.62H2.813a.844.844 0 1 1 0-1.688h10.335l-3.62-3.622a.845.845 0 1 1 1.195-1.196l5.063 5.063a.846.846 0 0 1-.002 1.196'/%3E%3C/svg%3E") center no-repeat;
+    }
 
     &:hover {
       text-decoration: underline;
     }
 
-    span {
-      font-size: 20px;
-    }
+    // span {
+    //   font-size: 20px;
+    // }
   }
 
   &__cards {

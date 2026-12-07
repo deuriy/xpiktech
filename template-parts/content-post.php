@@ -11,6 +11,7 @@
 $tags = get_the_tags();
 $table_contents = get_table_contents();
 $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
+$password_required = post_password_required();
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class('article'); ?>>
@@ -35,6 +36,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
     </header><!-- .entry-header -->
   <?php endif; ?>
 
+  <?php if ( ! $password_required ) : ?>
   <header class="article-header">
     <div class="container article-header__container">
       <div class="article-header__img-wrapper">
@@ -178,11 +180,14 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
       </div>
     </div>
   </header>
+  <?php endif; ?>
 
 	<div class="entry-content article__main-wrapper">
     <div class="container">
       <div class="article__body<?php echo esc_attr($post_body_classes); ?>">
-        <?php echo $table_contents; ?>
+        <?php if ( ! $password_required ) : ?>
+          <?php echo $table_contents; ?>
+        <?php endif; ?>
         <div class="article__content-wrapper">
       
         <div class="article__content">
@@ -204,6 +209,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
         ?>
         </div>
 
+      <?php if ( ! $password_required ) : ?>
       <?php if ($tags): ?>
         <ul class="tags-list article__tags-list">
           <?php foreach ($tags as $tag): ?>
@@ -241,15 +247,15 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
           </div>
         </div>
       </div>
-      
-      <div class="post-navigation-blocks article__post-navigation-blocks">
-        <?php
+
+      <?php
         $next_post = get_next_post();
         $prev_post = get_previous_post();
-        ?>
-
+      ?>
+      
+      <div class="post-navigation-blocks article__post-navigation-blocks<?php echo empty( $prev_post ) ? ' post-navigation-blocks--no-prev' : '' ?>">
         <?php if( ! empty( $prev_post ) ): ?>
-          <a href="<?php echo get_permalink( $prev_post ); ?>" class="post-navigation-block post-navigation-block--prev">
+          <a href="<?php echo get_permalink( $prev_post ); ?>" class="post-navigation-block post-navigation-block--prev post-navigation-blocks__item">
             <div class="post-navigation-block__img-wrapper">
               <?php if (has_post_thumbnail($prev_post)): ?>
                 <?php echo get_the_post_thumbnail( $prev_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
@@ -267,7 +273,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
         <?php endif; ?>
 
         <?php if( ! empty( $next_post ) ): ?>
-          <a href="<?php echo get_permalink( $next_post ); ?>" class="post-navigation-block post-navigation-block--next">
+          <a href="<?php echo get_permalink( $next_post ); ?>" class="post-navigation-block post-navigation-block--next post-navigation-blocks__item">
             <div class="post-navigation-block__label">
               <?php echo __('NEXT ARTICLE', 'xpiktech') ?>
             </div>
@@ -288,6 +294,7 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
         echo do_shortcode('[mailpoet_form id="1"]');
         ?>
       </div>
+      <?php endif; ?>
 
       <?php
 			// If comments are open or we have at least one comment, load up the comment template.
@@ -295,12 +302,14 @@ $post_body_classes = !$table_contents ? ' article__body--full-width' : '';
 				comments_template();
 			endif;
 
-      wp_link_pages(
-        array(
-          'before' => '<div class="page-links">' . esc_html__('Pages:', 'xpiktech'),
-          'after'  => '</div>',
-        )
-      );
+      if ( ! $password_required ) {
+        wp_link_pages(
+          array(
+            'before' => '<div class="page-links">' . esc_html__('Pages:', 'xpiktech'),
+            'after'  => '</div>',
+          )
+        );
+      }
       ?>
         </div>
       </div>

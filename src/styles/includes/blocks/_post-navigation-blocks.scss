@@ -6,4 +6,17 @@
   @media (max-width: 1199px) {
     grid-template-columns: 100%;
   }
+
+  &--no-prev {
+    grid-template-columns: 100%;
+
+    @media (min-width: 1024px) {
+      justify-items: end;
+
+      .post-navigation-blocks__item {
+        width: 50%;
+      }
+    }
+
+  }
 }
