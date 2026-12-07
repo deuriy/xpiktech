@@ -1,4 +1,16 @@
 document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('click', function (event) {
+    const header = event.target.closest('.table-contents__header');
+
+    if (!header) return;
+
+    const tableContents = header.closest('.table-contents');
+
+    if (!tableContents) return;
+
+    tableContents.classList.toggle('table-contents--collapsed');
+  });
+
   const tableOfContents = document.querySelector('.article__table-contents');
 
   if (tableOfContents) {

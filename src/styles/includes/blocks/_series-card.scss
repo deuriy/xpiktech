@@ -144,12 +144,6 @@
     // -webkit-box-orient: vertical;
     // // -webkit-line-clamp: 3;
     // -webkit-line-clamp: 2;
-
-    @media (max-width: 767px) {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     
     &:not(:empty) {
       margin-bottom: 14px;
