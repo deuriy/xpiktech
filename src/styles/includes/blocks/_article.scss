@@ -39,12 +39,90 @@
     .wp-block-heading,
     .wp-block-quote,
     .wp-block-list,
-    .wp-block-table {
+    .article-table-scroll {
       &:not(:last-child) {
         margin-bottom: 24px;
 
         @media (max-width: 767px) {
           margin-bottom: 13px;
+        }
+      }
+    }
+
+    .article-table-scroll {
+      position: relative;
+
+      @media (max-width: 767px) {
+        margin-right: -16px;
+        margin-bottom: 40px;
+        margin-left: -16px;
+        padding: 28px 0 28px 16px;
+        border: 1px solid #DBE5E3;
+        border-radius: 28px;
+
+        &::after {
+          content: '';
+          position: absolute;
+          z-index: 1;
+          top: 0;
+          right: 0;
+          bottom: 20px;
+          width: 40px;
+          border-radius: 0 18px 0 0;
+          background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%);
+          pointer-events: none;
+          opacity: 0;
+          visibility: hidden;
+          transition: .3s;
+        }
+
+        &--overflowing:not(.article-table-scroll--at-end)::after {
+          opacity: 1;
+          visibility: visible;
+        }
+      }
+    }
+
+    .article-table-scroll__track,
+    .article-table-scroll__hint {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .article-table-scroll__track {
+        height: 4px;
+        margin-top: 12px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: #DBE5E3;
+      }
+
+      .article-table-scroll__thumb {
+        height: 100%;
+        border-radius: 2px;
+        background: #005E59;
+      }
+
+      .article-table-scroll--overflowing .article-table-scroll__track {
+        display: block;
+      }
+
+      .article-table-scroll--overflowing .article-table-scroll__hint {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        color: #616B6B;
+        font-weight: 500;
+        font-size: 12px;
+        line-height: 1.333;
+
+        &::before {
+          content: '';
+          flex: 0 0 24px;
+          width: 16px;
+          height: 16px;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath fill='%23616b6b' d='m13.533 11.53-2 2a.751.751 0 0 1-1.062-1.062l.719-.718H3.002a.75.75 0 1 1 0-1.5h8.188l-.72-.72a.751.751 0 1 1 1.063-1.062l2 2a.75.75 0 0 1 0 1.063m-9.062-4a.751.751 0 0 0 1.062-1.062l-.718-.718h8.187a.75.75 0 0 0 0-1.5H4.816l.718-.72a.751.751 0 1 0-1.062-1.062l-2 2a.75.75 0 0 0 0 1.063z'/%3E%3C/svg%3E") center / contain no-repeat;
         }
       }
     }
@@ -283,6 +361,7 @@
       border-radius: 18px;
       overflow-x: auto;
       font-size: 15px;
+      margin-bottom: 0;
 
       @media (max-width: 767px) {
         font-size: 14px;
@@ -335,7 +414,16 @@
         color: #172424;
 
         @media (max-width: 767px) {
+          height: 56px;
           padding: 10px 18px;
+        }
+      }
+
+      @media (max-width: 767px) {
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
         }
       }
 
