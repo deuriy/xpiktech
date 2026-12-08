@@ -98,8 +98,9 @@ function get_table_contents() {
 
     $headings = $htmlDom->getElementsByTagName('h2');
 
-    foreach($headings as $key => $heading) {
-        $table_content_items .= '<li class="table-contents__item"><a href="#heading-' . $key . '" class="table-contents__link">' . $heading->textContent . '</a></li>';
+    foreach($headings as $heading) {
+        $heading_title = get_heading_title_slug( $heading->textContent );
+        $table_content_items .= '<li class="table-contents__item"><a href="#' . $heading_title . '" class="table-contents__link">' . $heading->textContent . '</a></li>';
     }
 
     if (!$table_content_items) return '';
@@ -114,26 +115,32 @@ function get_table_contents() {
     </div>';
 }
 
+function get_heading_title_slug( $heading_title ) {
+    return sanitize_title( $heading_title );
+}
+
 add_filter( 'the_content', 'add_id_to_headings' );
 function add_id_to_headings( $content ) {
     if ( is_singular( 'post' ) ) {
-        $i = 0;
         $content = preg_replace_callback(
-            '/<h2\b[^>]*>/i',
-            static function ( $matches ) use ( &$i ) {
-                $id = 'heading-' . $i++;
-                $tag = $matches[0];
+            '/(<h2\b[^>]*>)(.*?)(<\/h2>)/is',
+            static function ( $matches ) {
+                $heading_title = html_entity_decode( wp_strip_all_tags( $matches[2] ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+                $id = get_heading_title_slug( $heading_title );
+                $tag = $matches[1];
 
                 if ( preg_match( '/\sid\s*=/i', $tag ) ) {
-                    return preg_replace(
+                    $tag = preg_replace(
                         '/\sid\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]*)/i',
                         ' id="' . $id . '"',
                         $tag,
                         1
                     );
+                } else {
+                    $tag = substr( $tag, 0, -1 ) . ' id="' . $id . '">';
                 }
 
-                return substr( $tag, 0, -1 ) . ' id="' . $id . '">';
+                return $tag . $matches[2] . $matches[3];
             },
             $content
         );
