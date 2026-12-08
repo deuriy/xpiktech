@@ -167,8 +167,9 @@ $heading_id = ! empty($block['id'])
 				<?php
 				printf(
 					/* translators: %s: Number of articles. */
-					esc_html__('%s articles', 'xpiktech'),
-					esc_html(number_format_i18n($articles_query->found_posts))
+					esc_html__('%s %s', 'xpiktech'),
+					esc_html(number_format_i18n($articles_query->found_posts)),
+					$articles_query->found_posts > 1 ? esc_html__('articles', 'xpiktech') : esc_html__('article', 'xpiktech')
 				);
 				?>
 			</div>
@@ -236,8 +237,9 @@ $heading_id = ! empty($block['id'])
 										<?php
 										printf(
 											/* translators: %s: Number of articles in the series. */
-											esc_html__('%s PARTS', 'xpiktech'),
-											esc_html(number_format_i18n($item['post_count']))
+											esc_html__('%s %s', 'xpiktech'),
+											esc_html(number_format_i18n($item['post_count'])),
+											$item['post_count'] > 1 ? esc_html__('PARTS', 'xpiktech') : esc_html__('PART', 'xpiktech')
 										);
 										?>
 									</div>
@@ -260,8 +262,9 @@ $heading_id = ! empty($block['id'])
 											<?php
 											printf(
 												/* translators: %s: Number of articles in the category. */
-												esc_html__('%s articles', 'xpiktech'),
-												esc_html(number_format_i18n($item['post_count']))
+												esc_html__('%s %s', 'xpiktech'),
+												esc_html(number_format_i18n($item['post_count'])),
+												$item['post_count'] > 1 ? esc_html__('articles', 'xpiktech') : esc_html__('article', 'xpiktech')
 											);
 											?>
 										</div>

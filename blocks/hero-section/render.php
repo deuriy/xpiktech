@@ -159,7 +159,10 @@ $xpk_hero_attrs = function ($image_id, $class, $mobile_max_height) {
                   ));
                   ?>
                   <div class="hero-block__tag">
-                    <?php echo esc_html(number_format_i18n(count($series_categories))); ?> <?php echo __('article series') ?>
+                    <?php
+                    $series_count = count($series_categories);
+                    echo esc_html(number_format_i18n($series_count)) . ' ' . __('article series', 'xpiktech');
+                    ?>
                   </div>
                 <?php elseif ($block_style === 'blog'): ?>
                   <div class="hero-block__tag">

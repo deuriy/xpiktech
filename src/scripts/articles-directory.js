@@ -122,7 +122,7 @@ document.addEventListener('DOMContentLoaded', function () {
         totalPages = result.data.maxPages;
         totalArticles = result.data.total;
         directory.dataset.maxPages = String(totalPages);
-        count.textContent = `${new Intl.NumberFormat().format(totalArticles)} articles`;
+        count.textContent = `${new Intl.NumberFormat().format(totalArticles)} ${totalArticles > 1 ? 'articles' : 'article'}`;
         loadMore.hidden = currentPage >= totalPages;
         renderPagination();
       } catch (error) {

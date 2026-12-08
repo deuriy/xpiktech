@@ -263,8 +263,9 @@ get_header();
 											<?php
 											printf(
 												/* translators: %s: Number of articles in the category. */
-												esc_html__( 'Article Series · %s Parts', 'xpiktech' ),
-												esc_html( number_format_i18n( count( $series_posts ) ) )
+												esc_html__( 'Article Series · %s %s', 'xpiktech' ),
+												esc_html( number_format_i18n( count( $series_posts ) ) ),
+												count( $series_posts ) > 1 ? esc_html__( 'Parts', 'xpiktech' ) : esc_html__( 'Part', 'xpiktech' )
 											);
 											?>
 										</div>
@@ -293,7 +294,13 @@ get_header();
 									<?php endif; ?>
 
 									<div class="stat-item stat-item--article-count">
-										<?php printf( esc_html__( '%s articles', 'xpiktech' ), esc_html( number_format_i18n( count( $series_posts ) ) ) ); ?>
+										<?php
+										printf(
+											esc_html__( '%s %s', 'xpiktech' ),
+											esc_html( number_format_i18n( count( $series_posts ) ) ),
+											count( $series_posts ) > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
+										);
+										?>
 									</div>
 								</div>
 							</div>
@@ -345,8 +352,9 @@ get_header();
 						<?php
 						printf(
 							/* translators: %s: Number of posts in the category. */
-							esc_html__( '%s articles', 'xpiktech' ),
-							esc_html( number_format_i18n( count( $series_posts ) ) )
+							esc_html__( '%s %s', 'xpiktech' ),
+							esc_html( number_format_i18n( count( $series_posts ) ) ),
+							count( $series_posts ) > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
 						);
 						?>
 					</div>
@@ -416,8 +424,9 @@ get_header();
 												<?php
 												printf(
 													/* translators: %s: Number of articles in the series. */
-													esc_html__( '%s PARTS', 'xpiktech' ),
-													esc_html( number_format_i18n( $series['post_count'] ) )
+													esc_html__( '%s %s', 'xpiktech' ),
+													esc_html( number_format_i18n( $series['post_count'] ) ),
+													$series['post_count'] > 1 ? esc_html__( 'PARTS', 'xpiktech' ) : esc_html__( 'PART', 'xpiktech' )
 												);
 												?>
 											</div>
@@ -440,8 +449,9 @@ get_header();
 													<?php
 													printf(
 														/* translators: %s: Number of articles in the category. */
-														esc_html__( '%s articles', 'xpiktech' ),
-														esc_html( number_format_i18n( $series['post_count'] ) )
+														esc_html__( '%s %s', 'xpiktech' ),
+														esc_html( number_format_i18n( $series['post_count'] ) ),
+														$series['post_count'] > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
 													);
 													?>
 												</div>
@@ -503,8 +513,9 @@ get_header();
 												<?php
 												printf(
 													/* translators: %s: Number of articles in the series. */
-													esc_html__( '%s PARTS', 'xpiktech' ),
-													esc_html( number_format_i18n( $item['post_count'] ) )
+													esc_html__( '%s %s', 'xpiktech' ),
+													esc_html( number_format_i18n( $item['post_count'] ) ),
+													$item['post_count'] > 1 ? esc_html__( 'PARTS', 'xpiktech' ) : esc_html__( 'PART', 'xpiktech' )
 												);
 												?>
 											</div>
@@ -527,8 +538,9 @@ get_header();
 													<?php
 													printf(
 														/* translators: %s: Number of articles in the category. */
-														esc_html__( '%s articles', 'xpiktech' ),
-														esc_html( number_format_i18n( $item['post_count'] ) )
+														esc_html__( '%s %s', 'xpiktech' ),
+														esc_html( number_format_i18n( $item['post_count'] ) ),
+														$item['post_count'] > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
 													);
 													?>
 												</div>

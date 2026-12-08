@@ -101,9 +101,11 @@ $heading_id = ! empty( $block['id'] )
 				<?php
 				printf(
 					/* translators: 1: Number of series, 2: Number of articles. */
-					esc_html__( '%1$s series · %2$s articles', 'xpiktech' ),
+					esc_html__( '%1$s %3$s · %2$s %4$s', 'xpiktech' ),
 					esc_html( number_format_i18n( count( $series ) ) ),
-					esc_html( number_format_i18n( $total_posts ) )
+					esc_html( number_format_i18n( $total_posts ) ),
+					count( $series ) > 1 ? esc_html__( 'series', 'xpiktech' ) : esc_html__( 'series', 'xpiktech' ),
+					$total_posts > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
 				);
 				?>
 			</div>
@@ -147,8 +149,9 @@ $heading_id = ! empty( $block['id'] )
 									<?php
 									printf(
 										/* translators: %s: Number of articles in the series. */
-										esc_html__( 'Article Series · %s Parts', 'xpiktech' ),
-										esc_html( number_format_i18n( $item['post_count'] ) )
+										esc_html__( 'Article Series · %s %s', 'xpiktech' ),
+										esc_html( number_format_i18n( $item['post_count'] ) ),
+										$item['post_count'] > 1 ? esc_html__( 'Parts', 'xpiktech' ) : esc_html__( 'Part', 'xpiktech' )
 									);
 									?>
 								</div>
@@ -175,8 +178,9 @@ $heading_id = ! empty( $block['id'] )
 									<?php
 									printf(
 										/* translators: %s: Number of articles in the category. */
-										esc_html__( '%s articles', 'xpiktech' ),
-										esc_html( number_format_i18n( $item['post_count'] ) )
+										esc_html__( '%s %s', 'xpiktech' ),
+										esc_html( number_format_i18n( $item['post_count'] ) ),
+										$item['post_count'] > 1 ? esc_html__( 'articles', 'xpiktech' ) : esc_html__( 'article', 'xpiktech' )
 									);
 									?>
 								</div>
@@ -197,8 +201,9 @@ $heading_id = ! empty( $block['id'] )
 									<?php
 									printf(
 										/* translators: %s: Number of additional articles in the series. */
-										esc_html__( '+%s more parts in this series', 'xpiktech' ),
-										esc_html( number_format_i18n( $remaining_posts ) )
+										esc_html__( '+%s more %s in this series', 'xpiktech' ),
+										esc_html( number_format_i18n( $remaining_posts ) ),
+										$remaining_posts > 1 ? esc_html__( 'parts', 'xpiktech' ) : esc_html__( 'part', 'xpiktech' )
 									);
 									?>
 								</div>
