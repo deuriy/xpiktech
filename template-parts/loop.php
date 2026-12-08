@@ -22,7 +22,19 @@ $tags = get_the_tags();
 			<ul class="tags-list tags-list--article-card article-card__tags">
 				<?php foreach ( $tags as $tag ) : ?>
 					<li class="tag tag--article-card">
-						<?php echo esc_html( $tag->name ); ?>
+						<a href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>" class="tag__link">
+							<?php
+								$tag_icon_id = get_field('icon', 'post_tag_' . $tag->term_id);
+
+								if (is_svg_by_attachment_id($tag_icon_id)) {
+									echo get_svg_inline_by_id($tag_icon_id);
+								} else {
+									echo wp_get_attachment_image($tag_icon_id, 'full', false, ['class' => 'tag__icon']);
+								}
+							?>
+							
+							<?php echo esc_html( $tag->name ); ?>
+						</a>
 					</li>
 				<?php endforeach; ?>
 			</ul>

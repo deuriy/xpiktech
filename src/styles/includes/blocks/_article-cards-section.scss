@@ -49,6 +49,7 @@
   &__main {
     display: grid;
     grid-template-columns: 1fr 420px;
+    align-items: start;
     gap: 40px;
 
     @media (max-width: 1199px) {

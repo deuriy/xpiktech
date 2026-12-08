@@ -1,4 +1,9 @@
-.tag {
+button.tag,
+a.tag,
+li.tag,
+div.tag,
+p.tagб
+span.tag {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -95,6 +100,10 @@
       box-shadow: 0 4px 12px rgba(0, 38, 33, 0.25);
       color: #fff;
       border-radius: 100px;
+
+      svg path {
+        fill: #FFF;
+      }
     }
   }
 

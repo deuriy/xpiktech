@@ -16,9 +16,12 @@ get_header();
 
 			<?php
 			$category = is_category() ? get_queried_object() : null;
+			$tag = is_tag() ? get_queried_object() : null;
+			$archive_term = $category instanceof WP_Term ? $category : ( $tag instanceof WP_Term ? $tag : null );
 			$series_posts = array();
 			$total_reading_time = 0;
 			$other_series = array();
+			$article_series = array();
 
 			if ( $category instanceof WP_Term ) {
 				$series_posts = get_posts(
@@ -94,9 +97,127 @@ get_header();
 					);
 				}
 			}
+
+			if ( $tag instanceof WP_Term ) {
+				$series_posts = get_posts(
+					array(
+						'post_type'      => 'post',
+						'post_status'    => 'publish',
+						'tag__in'        => array( (int) $tag->term_id ),
+						'posts_per_page' => -1,
+						'orderby'        => array(
+							'date' => 'ASC',
+							'ID'   => 'ASC',
+						),
+					)
+				);
+
+				if ( shortcode_exists( 'read_meter' ) ) {
+					foreach ( $series_posts as $series_post ) {
+						$reading_time_output = do_shortcode(
+							sprintf( '[read_meter id="%d"]', (int) $series_post->ID )
+						);
+
+						if ( preg_match( '/reading_time="([^"]+)"/', $reading_time_output, $matches ) ) {
+							$minutes = trim( wp_strip_all_tags( $matches[1] ) );
+							$total_reading_time += is_numeric( $minutes ) ? (int) $minutes : 1;
+						}
+					}
+				}
+
+				$excluded_category_ids = array( absint( get_option( 'default_category' ) ) );
+				foreach ( array( 'uncategorized', 'uncategories' ) as $excluded_slug ) {
+					$excluded_category = get_category_by_slug( $excluded_slug );
+					if ( $excluded_category instanceof WP_Term ) {
+						$excluded_category_ids[] = (int) $excluded_category->term_id;
+					}
+				}
+
+				$categories = get_categories(
+					array(
+						'hide_empty' => true,
+						'exclude'    => array_unique( $excluded_category_ids ),
+					)
+				);
+
+				$series_categories = array();
+				foreach ( $categories as $series_category ) {
+					$first_article = get_posts(
+						array(
+							'post_type'           => 'post',
+							'post_status'         => 'publish',
+							'cat'                 => (int) $series_category->term_id,
+							'posts_per_page'      => 1,
+							'fields'              => 'ids',
+							'ignore_sticky_posts' => true,
+							'orderby'             => array(
+								'date' => 'ASC',
+								'ID'   => 'ASC',
+							),
+						)
+					);
+
+					if ( ! $first_article ) {
+						continue;
+					}
+
+					$series_categories[] = array(
+						'category' => $series_category,
+						'date'     => (int) get_post_time( 'U', true, $first_article[0] ),
+					);
+				}
+
+				usort(
+					$series_categories,
+					static function ( $first, $second ) {
+						return $first['date'] <=> $second['date'];
+					}
+				);
+
+				foreach ( array_slice( $series_categories, 0, 3 ) as $item ) {
+					$series_category = $item['category'];
+					$post_ids = get_posts(
+						array(
+							'post_type'           => 'post',
+							'post_status'         => 'publish',
+							'cat'                 => (int) $series_category->term_id,
+							'posts_per_page'      => -1,
+							'fields'              => 'ids',
+							'ignore_sticky_posts' => true,
+							'orderby'             => array(
+								'date' => 'ASC',
+								'ID'   => 'ASC',
+							),
+						)
+					);
+					$reading_time = 0;
+
+					if ( shortcode_exists( 'read_meter' ) ) {
+						foreach ( $post_ids as $post_id ) {
+							$reading_time_output = do_shortcode( sprintf( '[read_meter id="%d"]', (int) $post_id ) );
+							if ( preg_match( '/reading_time="([^"]+)"/', $reading_time_output, $matches ) ) {
+								$minutes = trim( wp_strip_all_tags( $matches[1] ) );
+								$reading_time += is_numeric( $minutes ) ? (int) $minutes : 1;
+							}
+						}
+					}
+
+					$article_series[] = array(
+						'category'     => $series_category,
+						'post_count'   => count( $post_ids ),
+						'reading_time' => $reading_time,
+						'image_id'     => function_exists( 'get_field' )
+							? absint( get_field( 'series_image', 'category_' . $series_category->term_id ) )
+							: 0,
+						'icon_id'      => function_exists( 'get_field' )
+							? absint( get_field( 'icon', 'category_' . $series_category->term_id ) )
+							: 0,
+					);
+				}
+			}
 			?>
 
-			<?php if ( $category instanceof WP_Term ) : ?>
+			<?php if ( $archive_term instanceof WP_Term ) : ?>
 				<section class="category-header-section" aria-labelledby="category-header-title">
 					<div class="container">
 						<div class="category-header">
@@ -110,7 +231,7 @@ get_header();
 											<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="breadcrumbs__link"><?php esc_html_e( 'Blog', 'xpiktech' ); ?></a>
 										</li>
 										<li class="breadcrumbs__item">
-											<span class="breadcrumbs__text"><?php echo esc_html( $category->name ); ?></span>
+											<span class="breadcrumbs__text"><?php echo esc_html( $archive_term->name ); ?></span>
 										</li>
 									</ul>
 								</nav>
@@ -118,7 +239,7 @@ get_header();
 								<div class="category-header__heading">
 									<?php
 										$category_icon_id = function_exists( 'get_field' )
-											? absint( get_field( 'icon', 'category_' . $category->term_id ) )
+											? absint( get_field( 'icon', ( $category instanceof WP_Term ? 'category_' : 'post_tag_' ) . $archive_term->term_id ) )
 											: 0;
 									?>
 
@@ -147,14 +268,14 @@ get_header();
 											);
 											?>
 										</div>
-										<h1 class="category-header__title" id="category-header-title"><?php echo esc_html( $category->name ); ?></h1>
+										<h1 class="category-header__title" id="category-header-title"><?php echo esc_html( $archive_term->name ); ?></h1>
 									</div>
 								</div>
 
 								<?php
 								$category_description = get_the_archive_description();
 
-								// if ( ! $category_description && 'ai-assisted-development' === $category->slug ) {
+								// if ( ! $category_description && 'ai-assisted-development' === $archive_term->slug ) {
 								// 	$category_description = '<p>' . esc_html__( 'How senior engineers and AI agents ship faster without losing quality. Read it from part 1, or jump to the part you need.', 'xpiktech' ) . '</p>';
 								// }
 								?>
@@ -207,7 +328,19 @@ get_header();
 		<section class="article-cards-section">
 			<div class="container">
 				<div class="article-cards-section__header">
-					<h2 class="article-cards-section__title"><?php echo __('All Parts of <span class="green-highlighted">This Series</span>') ?></h2>
+					<h2 class="article-cards-section__title">
+						<?php if ( $tag instanceof WP_Term ) : ?>
+							<?php
+							printf(
+								/* translators: %s: Tag name. */
+								esc_html__( 'All Parts of %s', 'xpiktech' ),
+								esc_html( $tag->name )
+							);
+							?>
+						<?php else : ?>
+							<?php echo __('All Parts of <span class="green-highlighted">This Series</span>') ?>
+						<?php endif; ?>
+					</h2>
 					<div class="article-cards-section__count">
 						<?php
 						printf(
@@ -322,6 +455,94 @@ get_header();
 							<?php esc_html_e( 'View all series', 'xpiktech' ); ?>
 						</a>
 					</div>
+					<?php
+				elseif ( $tag instanceof WP_Term ) :
+					?>
+					<aside class="other-series-cards article-cards-section__series-cards" aria-labelledby="tag-article-series-title">
+						<div class="other-series-cards__header">
+							<h2 class="other-series-cards__title" id="tag-article-series-title">
+								<?php esc_html_e( 'Article Series', 'xpiktech' ); ?>
+							</h2>
+							<div class="other-series-cards__description">
+								<?php esc_html_e( 'Long reads, split into parts', 'xpiktech' ); ?>
+							</div>
+						</div>
+
+						<?php if ( $article_series ) : ?>
+							<div class="other-series-cards__items">
+								<?php foreach ( $article_series as $item ) : ?>
+									<?php
+									$series_category = $item['category'];
+									$category_link   = get_category_link( $series_category->term_id );
+
+									if ( is_wp_error( $category_link ) ) {
+										continue;
+									}
+									?>
+									<a class="series-card other-series-cards__item" href="<?php echo esc_url( $category_link ); ?>">
+										<div class="series-card__img-wrapper" aria-hidden="true">
+											<?php if ( $item['image_id'] && is_svg_by_attachment_id( $item['image_id'] ) ) : ?>
+												<?php echo get_svg_inline_by_id( $item['image_id'] ); ?>
+											<?php elseif ( $item['image_id'] ) : ?>
+												<?php echo wp_get_attachment_image( $item['image_id'], 'full', false, array( 'class' => 'series-card__img' ) ); ?>
+											<?php endif; ?>
+										</div>
+
+										<div class="series-card__text-wrapper">
+											<?php if ( $item['icon_id'] ) : ?>
+												<div class="series-card__icon-wrapper" aria-hidden="true">
+													<?php if ( is_svg_by_attachment_id( $item['icon_id'] ) ) : ?>
+														<?php echo get_svg_inline_by_id( $item['icon_id'] ); ?>
+													<?php else : ?>
+														<?php echo wp_get_attachment_image( $item['icon_id'], 'full', false, array( 'class' => 'series-card__icon' ) ); ?>
+													<?php endif; ?>
+												</div>
+											<?php endif; ?>
+
+											<div class="series-card__parts">
+												<?php
+												printf(
+													/* translators: %s: Number of articles in the series. */
+													esc_html__( '%s PARTS', 'xpiktech' ),
+													esc_html( number_format_i18n( $item['post_count'] ) )
+												);
+												?>
+											</div>
+
+											<h3 class="series-card__name"><?php echo esc_html( $series_category->name ); ?></h3>
+
+											<div class="series-card__stats">
+												<?php if ( shortcode_exists( 'read_meter' ) ) : ?>
+													<div class="stat-item stat-item--other-series-card stat-item--reading-time">
+														<?php
+														printf(
+															/* translators: %s: Total reading time in minutes. */
+															esc_html__( '%s min', 'xpiktech' ),
+															esc_html( number_format_i18n( $item['reading_time'] ) )
+														);
+														?>
+													</div>
+												<?php endif; ?>
+												<div class="stat-item stat-item--other-series-card stat-item--article-count">
+													<?php
+													printf(
+														/* translators: %s: Number of articles in the category. */
+														esc_html__( '%s articles', 'xpiktech' ),
+														esc_html( number_format_i18n( $item['post_count'] ) )
+													);
+													?>
+												</div>
+											</div>
+										</div>
+									</a>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
+
+						<a class="other-series-cards__btn btn-outline btn-outline--arrow-rect" href="<?php echo esc_url( home_url( '/article-series/' ) ); ?>">
+							<?php esc_html_e( 'View all series', 'xpiktech' ); ?>
+						</a>
+					</aside>
 					<?php
 				endif;
 
