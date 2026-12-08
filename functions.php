@@ -218,6 +218,10 @@ function xpiktech_scripts()
 
 	if (is_singular() && has_block('acf/articles-directory')) {
 		xpiktech_enqueue_deferred_script('articles-directory', '/js/articles-directory.js');
+		if (shortcode_exists('read_meter') && wp_style_is('bsfrt_frontend', 'registered')) {
+			wp_enqueue_style('bsfrt_frontend');
+		}
+
 		wp_localize_script(
 			'articles-directory',
 			'xpiktechArticlesDirectory',
