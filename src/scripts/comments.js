@@ -53,9 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
     Array.from(template.content.children).forEach(commentCard => {
       const parentId = Number(commentCard.dataset.parentId);
       const parentCard = parentId ? document.getElementById(`comment-${parentId}`) : null;
-      const parentChildren = parentCard?.querySelector(':scope > .comment-card__children');
+      let parentChildren = parentCard?.querySelector(':scope > .comment-card__children');
 
-      if (parentChildren) {
+      if (parentCard) {
+        if (!parentChildren) {
+          parentChildren = document.createElement('div');
+          parentChildren.className = 'comment-card__children';
+          parentCard.append(parentChildren);
+        }
+
         parentChildren.append(commentCard);
       } else {
         commentsList.append(commentCard);

@@ -157,11 +157,15 @@
       }
     }
 
-    &:has(.comment-respond) {
-      .comment-card__body {
-        // grid-column: span 2;
-      }
-    }
+    // &:has(.comment-respond) {
+    //   .comment-card__body {
+    //     // grid-column: span 2;
+    //   }
+    // }
+
+    // &:hover {
+    //   background: #E3F5EB;
+    // }
   }
 
   .comments-load-more {
