@@ -269,11 +269,11 @@ $password_required = post_password_required();
       <div class="post-navigation-blocks article__post-navigation-blocks<?php echo empty( $prev_post ) ? ' post-navigation-blocks--no-prev' : '' ?>">
         <?php if( ! empty( $prev_post ) ): ?>
           <a href="<?php echo get_permalink( $prev_post ); ?>" class="post-navigation-block post-navigation-block--prev post-navigation-blocks__item">
-            <div class="post-navigation-block__img-wrapper">
-              <?php if (has_post_thumbnail($prev_post)): ?>
+            <?php if (has_post_thumbnail($prev_post)): ?>
+              <div class="post-navigation-block__img-wrapper">
                 <?php echo get_the_post_thumbnail( $prev_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
-              <?php endif ?>
-            </div>
+              </div>
+            <?php endif ?>
 
             <div class="post-navigation-block__label">
               <?php echo __('PREVIOUS ARTICLE', 'xpiktech') ?>
@@ -293,11 +293,11 @@ $password_required = post_password_required();
             <h3 class="post-navigation-block__title">
               <?php echo esc_html( $next_post->post_title ); ?>
             </h3>
-            <div class="post-navigation-block__img-wrapper">
-              <?php if (has_post_thumbnail($next_post)): ?>
+            <?php if (has_post_thumbnail($next_post)): ?>
+              <div class="post-navigation-block__img-wrapper">
                 <?php echo get_the_post_thumbnail( $next_post, [92, 92], ['class' => 'post-navigation-block__img'] ); ?>
-              <?php endif ?>
-            </div>
+              </div>
+            <?php endif ?>
           </a>
         <?php endif; ?>
       </div>
