@@ -51,6 +51,14 @@
     }
   }
 
+  &--blog {
+    .hero-block-wrapper__buttons-list {
+      @media (max-width: 767px) {
+        display: none;
+      }
+    }
+  }
+
   &--ai-software-development {
     @media (max-width: 767px) {
       .hero-block-wrapper__block {
