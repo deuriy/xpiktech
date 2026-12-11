@@ -1057,4 +1057,15 @@ document.addEventListener('click', function (e) {
 	<?php
 }, 100);
 
+add_filter( 'post_link_category', function ( $cat, $cats, $post ) {
+    $default_id = (int) get_option( 'default_category' );
+
+    // У поста только рубрика по умолчанию — подменяем slug на "blog"
+    if ( count( $cats ) === 1 && (int) $cat->term_id === $default_id ) {
+        $cat = clone $cat;
+        $cat->slug = 'blog';
+    }
+    return $cat;
+}, 10, 3 );
+
 // add_filter('mailpoet_subscription_limit_enabled', '__return_false');
