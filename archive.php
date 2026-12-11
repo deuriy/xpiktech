@@ -217,7 +217,7 @@ get_header();
 			}
 			?>
 
-			<?php if ( $archive_term instanceof WP_Term ) : ?>
+			<?php if ( $category instanceof WP_Term ) : ?>
 				<section class="category-header-section" aria-labelledby="category-header-title">
 					<div class="container">
 						<div class="category-header">
@@ -323,7 +323,7 @@ get_header();
 						</div>
 					</div>
 				</section>
-			<?php else : ?>
+			<?php elseif ( ! ( $tag instanceof WP_Term ) ) : ?>
 				<header class="page-header">
 				<?php
 				the_archive_title( '<h1 class="page-title">', '</h1>' );
@@ -340,8 +340,8 @@ get_header();
 							<?php
 							printf(
 								/* translators: %s: Tag name. */
-								esc_html__( 'All Parts of %s', 'xpiktech' ),
-								esc_html( $tag->name )
+								esc_html__( 'All Posts with %s', 'xpiktech' ),
+								'<span class="green-highlighted">' . esc_html( $tag->name ) . '</span>'
 							);
 							?>
 						<?php else : ?>

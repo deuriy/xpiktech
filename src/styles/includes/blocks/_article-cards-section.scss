@@ -38,10 +38,12 @@
     }
 
     .green-highlighted {
+      white-space: nowrap;
       margin-left: 6px;
 
       @media (max-width: 767px) {
-        margin-left: 3px;
+        // margin-left: 3px;
+        margin-left: 0;
       }
     }
   }
