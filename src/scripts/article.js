@@ -86,11 +86,75 @@ document.addEventListener('DOMContentLoaded', function () {
     updateActiveLink();
   }
 
+  const shareCopyTooltipTimeouts = new WeakMap();
+
+  function showShareCopyTooltip(btn) {
+    let tooltip = btn.querySelector('.share-copy-tooltip');
+
+    if (!tooltip) {
+      tooltip = document.createElement('span');
+      tooltip.className = 'share-copy-tooltip';
+      tooltip.textContent = 'Link copied';
+      tooltip.setAttribute('role', 'status');
+      tooltip.setAttribute('aria-live', 'polite');
+      btn.appendChild(tooltip);
+    }
+
+    tooltip.classList.add('share-copy-tooltip--visible');
+    window.clearTimeout(shareCopyTooltipTimeouts.get(btn));
+    shareCopyTooltipTimeouts.set(btn, window.setTimeout(() => {
+      tooltip.classList.remove('share-copy-tooltip--visible');
+    }, 2000));
+  }
+
+  async function copyToClipboard(text) {
+    let clipboardError;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (error) {
+        clipboardError = error;
+      }
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+
+    try {
+      textarea.select();
+
+      if (!document.execCommand('copy')) {
+        if (clipboardError) throw clipboardError;
+        throw new Error('Clipboard copy command was unsuccessful.');
+      }
+    } finally {
+      textarea.remove();
+    }
+  }
+
   document.querySelectorAll('.share-btn--copy').forEach(btn => {
     btn.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(btn.dataset.url);
-      btn.classList.add('is-copied');
-      setTimeout(() => btn.classList.remove('is-copied'), 1500);
+      const url = btn.dataset.url;
+
+      if (!url) {
+        console.error('Unable to copy link: URL is missing.');
+        return;
+      }
+
+      try {
+        await copyToClipboard(url);
+        btn.classList.add('is-copied');
+        window.setTimeout(() => btn.classList.remove('is-copied'), 1500);
+        showShareCopyTooltip(btn);
+      } catch (error) {
+        console.error('Unable to copy link.', error);
+      }
     });
   });
 });

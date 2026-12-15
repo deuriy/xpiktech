@@ -11,9 +11,39 @@
   cursor: pointer;
   @extend .transition;
 
+  &--copy {
+    position: relative;
+  }
+
   &:hover {
     border-color: #005E59;
     background: #005E59;
     color: #fff;
+  }
+}
+
+.share-copy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 9999;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #005E59;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  visibility: hidden;
+  white-space: nowrap;
+
+  &--visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
   }
 }
