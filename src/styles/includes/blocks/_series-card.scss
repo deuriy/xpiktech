@@ -188,6 +188,12 @@
     }
   }
 
+  &__articles-item-text {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
   &__more-parts {
     margin-left: 12px;
     color: #79CC3D;

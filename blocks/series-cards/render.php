@@ -190,7 +190,9 @@ $heading_id = ! empty( $block['id'] )
 								<ol class="series-card__articles-list">
 									<?php foreach ( $item['posts'] as $post ) : ?>
 										<li class="series-card__articles-item">
-											<?php echo esc_html( get_the_title( $post ) ); ?>
+											<span class="series-card__articles-item-text">
+												<?php echo esc_html( get_the_title( $post ) ); ?>
+											</span>
 										</li>
 									<?php endforeach; ?>
 								</ol>
