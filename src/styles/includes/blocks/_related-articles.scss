@@ -37,6 +37,10 @@
     white-space: nowrap;
     text-underline-offset: 5px;
 
+    @media (max-width: 767px) {
+      display: none;
+    }
+
     &::after {
       content: '';
       width: 18px;
