@@ -341,7 +341,7 @@ get_header();
 							printf(
 								/* translators: %s: Tag name. */
 								esc_html__( 'All Posts with %s', 'xpiktech' ),
-								'<span class="green-highlighted">' . esc_html( $tag->name ) . '</span>'
+								'<span class="green-highlighted">' . esc_html( $tag->name ) . '</span> tag'
 							);
 							?>
 						<?php else : ?>
