@@ -30,7 +30,7 @@
     // position: relative;
     display: grid;
     grid-template-areas: "wrapper";
-    overflow: hidden;
+    overflow: visible;
     // aspect-ratio: 1.55;
     border-radius: 18px;
   }
@@ -40,6 +40,11 @@
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  &__image-link {
+    overflow: hidden;
+    border-radius: inherit;
   }
 
   &__image {
@@ -59,10 +64,87 @@
   &__tags {
     align-self: start;
     margin: 16px 0 0 16px;
+    z-index: 1;
 
     @media (max-width: 767px) {
       margin: 8px 0 0 8px;
     }
+  }
+
+  &__more-tags {
+    position: relative;
+
+    &:hover {
+      .article-card__more-tags-trigger {
+        background: var(--darkgreen);
+        color: #fff;
+      }
+    }
+  }
+
+  &__more-tags-trigger {
+    min-width: 31px;
+    min-height: 31px;
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  &__more-tags-popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 2;
+    width: max-content;
+    max-width: min(260px, calc(100vw - 32px));
+    padding: 12px 14px;
+    // border: 1px solid #dbe6e3;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(0, 51, 48, 0.18);
+    border-radius: 12px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: -12px;
+      right: 36px;
+      width: 10px;
+      height: 10px;
+      background: #FFF;
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__more-tags-title {
+    margin: 0 0 8px;
+    color: #616b6b;
+    font-size: 12px;
+    font-weight: 500;
+    // white-space: nowrap;
+  }
+
+  &__more-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    .tag {
+      text-decoration: none;
+    }
+  }
+
+  &__more-tags:hover &__more-tags-popover,
+  &__more-tags:focus-within &__more-tags-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
   }
 
   &__content {

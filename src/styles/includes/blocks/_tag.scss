@@ -94,7 +94,7 @@ span.tag {
       font-size: 12px;
     }
     
-    &:first-child {
+    &:first-child:not(.article-card__more-tags-trigger):not(.tag--remaining-tag) {
       background: rgba(0, 94, 89, 0.92);
       border-color: rgba(255, 255, 255, 0.25);
       box-shadow: 0 4px 12px rgba(0, 38, 33, 0.25);
@@ -105,6 +105,19 @@ span.tag {
         fill: #FFF;
       }
     }
+
+    &:is(.article-card__more-tags-trigger) {
+      border: none;
+      background: rgba(255, 255, 255, .7);
+
+      &:hover {
+        background: var(--darkgreen);
+      }
+    }
+  }
+
+  &--remaining-tag {
+    background: #E3F5EB;
   }
 
   &--featured-article {

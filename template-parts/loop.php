@@ -6,6 +6,7 @@
  */
 
 $tags = get_the_tags();
+$remaining_tags = $tags ? max( 0, count( $tags ) - 3 ) : 0;
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'article-card' ); ?>>
@@ -20,7 +21,7 @@ $tags = get_the_tags();
 
 		<?php if ( $tags ) : ?>
 			<ul class="tags-list tags-list--article-card article-card__tags">
-				<?php foreach ( $tags as $tag ) : ?>
+				<?php foreach ( array_slice( $tags, 0, 3 ) as $tag ) : ?>
 					<li class="tag tag--article-card">
 						<a href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>" class="tag__link">
 							<?php
@@ -37,6 +38,25 @@ $tags = get_the_tags();
 						</a>
 					</li>
 				<?php endforeach; ?>
+				<?php if ( $remaining_tags ) : ?>
+					<li class="article-card__more-tags">
+						<button class="tag tag--article-card article-card__more-tags-trigger" type="button" aria-label="<?php echo esc_attr( sprintf( __( 'Show %d more tags', 'xpiktech' ), $remaining_tags ) ); ?>">
+							<?php echo esc_html( '+' . $remaining_tags ); ?>
+						</button>
+						<div class="article-card__more-tags-popover">
+							<p class="article-card__more-tags-title"><?php esc_html_e( 'Also tagged', 'xpiktech' ); ?></p>
+							<ul class="article-card__more-tags-list">
+								<?php foreach ( array_slice( $tags, 3 ) as $tag ) : ?>
+									<li class="tag tag--article-card tag--remaining-tag">
+										<a class="tag__link" href="<?php echo esc_url( get_tag_link( $tag->term_id ) ); ?>">
+											<?php echo esc_html( $tag->name ); ?>
+										</a>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</li>
+				<?php endif; ?>
 			</ul>
 		<?php endif; ?>
 	</div>
