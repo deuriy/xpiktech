@@ -235,8 +235,14 @@ $password_required = post_password_required();
       
       <?php echo do_shortcode('[share_buttons]'); ?>
 
-      <div class="author-info-block article__author-info-block">
-        <div class="author-info author-info--extended author-info-block__author-info">
+      <div class="author-info-block article__author-info-block<?php echo $additional_author_id ? ' author-info-block--two-authors' : '' ?>">
+        <?php if ($additional_author_id): ?>
+          <div class="author-info-block__label">
+            <?php echo __('Written by', 'xpiktech') ?>
+          </div>
+        <?php endif ?>
+
+        <div class="author-info author-info--extended author-info-block__author-info<?php echo $additional_author_id ? ' author-info--extended-two-authors' : '' ?>">
           <div class="author-info__avatar">
             <?php if ( has_real_gravatar( get_the_author_meta('user_email') ) ): ?>
               <?php echo get_avatar( get_the_author_meta('user_email'), 64 ); ?>
@@ -246,19 +252,55 @@ $password_required = post_password_required();
               </span>
             <?php endif; ?>
           </div>
-
-          <div class="author-info__label">
-            <?php echo __('Written by') ?>
-          </div>
+          
+          <?php if (!$additional_author_id): ?>
+            <div class="author-info__label">
+              <?php echo __('Written by') ?>
+            </div>
+          <?php endif ?>
 
           <div class="author-info__name">
             <?php the_author_meta('display_name') ?>
           </div>
 
+          <?php if ($additional_author_id): ?>
+            <div class="author-info__role">
+              <?php echo get_the_author_meta('roles')[0] ?>
+            </div>
+          <?php endif ?>
+
           <div class="author-info__description">
             <?php the_author_meta('user_description') ?>
           </div>
         </div>
+
+        <?php if ($additional_author_id): ?>
+          <div class="author-info author-info--extended author-info-block__author-info<?php echo $additional_author_id ? ' author-info--extended-two-authors' : '' ?>">
+            <div class="author-info__avatar">
+              <?php if ( has_real_gravatar( get_the_author_meta('user_email') ) ): ?>
+                <?php echo get_avatar( get_the_author_meta('user_email'), 64 ); ?>
+              <?php else: ?>
+                <span class="author-info__initials">
+                  <?php echo esc_html( xpiktech_get_initials( get_the_author_meta( 'display_name', $additional_author_id ) ) ); ?>
+                </span>
+              <?php endif; ?>
+            </div>
+
+            <div class="author-info__name">
+              <?php the_author_meta('display_name', $additional_author_id) ?>
+            </div>
+
+            <?php if ($additional_author_id): ?>
+              <div class="author-info__role">
+                <?php echo get_the_author_meta('roles', $additional_author_id)[0] ?>
+              </div>
+            <?php endif ?>
+
+            <div class="author-info__description">
+              <?php the_author_meta('user_description', $additional_author_id) ?>
+            </div>
+          </div>
+        <?php endif ?>
       </div>
 
       <?php

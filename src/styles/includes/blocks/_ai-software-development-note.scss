@@ -111,7 +111,7 @@
 
     &:hover {
       background: #fff;
-      color: #005E59;
+      color: var(--darkgreen);
       
       &::after {
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Crect width='20' height='20' fill='%23005e59' rx='10'/%3E%3Cpath fill='%2379cc3d' d='M11.357 9.622v1.309H6.242V9.622zm-3.025 3.487 2.827-2.827-2.827-2.827h1.837l2.827 2.827-2.827 2.827z'/%3E%3C/svg%3E");

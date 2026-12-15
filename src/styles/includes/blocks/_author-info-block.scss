@@ -2,4 +2,56 @@
   padding: 28px;
   border-radius: 20px;
   background: var(--lightgrey);
+
+  &__label {
+    color: #616B6B;
+    font-size: 14px;
+    line-height: 1.2857142857;
+    font-family: var(--outfit-font);
+  }
+
+  &--two-authors {
+    display: grid;
+    gap: 14px 13px;
+    padding: 28px 45px 28px 28px;
+
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1.08fr;
+
+      .author-info-block__label {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 767px) {
+      gap: 12px;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .author-info {
+      &:nth-child(2) {
+        .author-info__avatar {
+          background: #E3F5EB;
+        }
+
+        .author-info__initials {
+          color: var(--darkgreen);
+        }
+      }
+
+      &:nth-child(3) {
+        @media (min-width: 768px) {
+          padding-left: 31px;
+          border-left: 1px solid #DBE5E3;
+        }
+
+        @media (max-width: 767px) {
+          margin-top: 8px;
+          padding-top: 20px;
+          border-top: 1px solid #DBE5E3;
+        }
+      }
+    }
+  }
 }
