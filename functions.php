@@ -294,7 +294,21 @@ function get_svg_inline_by_id($attachment_id)
 	$path = get_attached_file($attachment_id);
 	if (!file_exists($path)) return '';
 
-	return file_get_contents($path);
+	$svg = file_get_contents($path);
+	if (preg_match('/<svg(?=\s|\/?>)[^>]*>/i', $svg, $svg_tag, PREG_OFFSET_CAPTURE)) {
+		$tag = $svg_tag[0][0];
+		if (
+			!preg_match('/(?:^|\s)viewBox\s*=/i', $tag)
+			&& preg_match('/(?:^|\s)width\s*=\s*(["\'])(.*?)\1/i', $tag, $width)
+			&& preg_match('/(?:^|\s)height\s*=\s*(["\'])(.*?)\1/i', $tag, $height)
+		) {
+			$insert_at = strlen($tag) - (substr($tag, -2) === '/>' ? 2 : 1);
+			$tag = substr_replace($tag, ' viewBox="0 0 ' . $width[2] . ' ' . $height[2] . '"', $insert_at, 0);
+			$svg = substr_replace($svg, $tag, $svg_tag[0][1], strlen($svg_tag[0][0]));
+		}
+	}
+
+	return $svg;
 }
 
 function xpiktech_register_blocks()
