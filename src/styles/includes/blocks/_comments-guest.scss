@@ -1,0 +1,100 @@
+.comments-guest {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 5px 16px;
+  padding: 28px;
+  border-radius: 20px;
+  background: var(--lightgrey);
+  font-family: var(--outfit-font);
+
+  @media (max-width: 767px) {
+    grid-template-columns: 100%;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  &__icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 28px;
+    background: #e2f5ef;
+    color: var(--darkgreen);
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__title {
+    margin: 0 0 5px;
+    color: #172424;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__text {
+    margin: 0;
+    color: #616b6b;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, 140px);
+    gap: 12px;
+
+    @media (max-width: 767px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    // min-height: 94px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 28px;
+    border: 1px solid var(--darkgreen);
+    border-radius: 14px;
+    color: var(--darkgreen);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    // &:hover,
+    // &:focus-visible {
+    //   background: #FFF;
+    //   color: var(--darkgreen);
+    // }
+
+    &--signup {
+      background: #fff;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--darkgreen);
+        color: #fff;
+      }
+    }
+
+    &--login {
+      background: var(--darkgreen);
+      color: #fff;
+
+      &:hover,
+      &:focus-visible {
+        background: #004b47;
+        color: #fff;
+      }
+    }
+  }
+}

@@ -514,19 +514,23 @@ function xpiktech_render_comment_card($comment, $children = array())
 			<div class="comment-card__content"><?php comment_text($comment); ?></div>
 			<?php if (comments_open($comment->comment_post_ID) && get_option('thread_comments')) : ?>
 				<?php
-				$reply_link = get_comment_reply_link(
-					array(
-						'add_below'  => 'div-comment',
-						'respond_id' => 'respond',
-						'reply_text' => esc_html__('Reply', 'xpiktech'),
-						'depth'      => $depth,
-						'max_depth'  => max(1, (int) get_option('thread_comments_depth')),
-						'before'     => '<div class="comment-card__actions"><svg aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M6.5 4 2.5 8l4 4M3 8h6a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
-						'after'      => '</div>',
-					),
-					$comment,
-					get_post($comment->comment_post_ID)
-				);
+				if (is_user_logged_in()) {
+					$reply_link = get_comment_reply_link(
+						array(
+							'add_below'  => 'div-comment',
+							'respond_id' => 'respond',
+							'reply_text' => esc_html__('Reply', 'xpiktech'),
+							'depth'      => $depth,
+							'max_depth'  => max(1, (int) get_option('thread_comments_depth')),
+							'before'     => '<div class="comment-card__actions"><svg aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M6.5 4 2.5 8l4 4M3 8h6a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg>',
+							'after'      => '</div>',
+						),
+						$comment,
+						get_post($comment->comment_post_ID)
+					);
+				} else {
+					$reply_link = '<div class="comment-card__actions"><svg aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M6.5 4 2.5 8l4 4M3 8h6a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/></svg><a href="#comments-guest">' . esc_html__('Reply', 'xpiktech') . '</a></div>';
+				}
 
 				if ($reply_link) {
 					echo $reply_link; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
