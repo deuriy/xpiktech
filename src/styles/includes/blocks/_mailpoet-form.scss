@@ -28,9 +28,18 @@
       grid-template-areas: "icon" "title" "text" "text-input" "button";
     }
 
+    &.mailpoet_form_captcha_active {
+
+    }
+
     &.mailpoet_form_successfully_send {
       grid-template-columns: 360px 1fr;
       grid-template-areas: "icon message" "title message" "text message";
+
+      @media (max-width: 767px) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "icon" "title" "text" "message";
+      }
 
       .mailpoet_form_image,
       .mailpoet-heading,
@@ -42,6 +51,10 @@
         grid-area: message;
         display: grid;
         align-items: center;
+
+        @media (max-width: 767px) {
+          padding: 0 !important;
+        }
       }
 
       div.mailpoet_paragraph {
